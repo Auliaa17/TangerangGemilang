@@ -19,17 +19,17 @@ export default function HomeScreen() {
       }>
 
       <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Halo Aulia 👋</ThemedText>
+        <ThemedText type="title">Sandra Aulia</ThemedText>
         <HelloWave />
       </ThemedView>
 
       <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Project Expo berhasil 🚀</ThemedText>
+        <ThemedText type="subtitle">Nim 23050841</ThemedText>
       </ThemedView>
 
       <ThemedView style={styles.stepContainer}>
         <Link href="/modal">
-          <ThemedText type="subtitle">Klik untuk explore</ThemedText>
+          <ThemedText type="subtitle">Kelas BM2305A</ThemedText>
         </Link>
       </ThemedView>
 
