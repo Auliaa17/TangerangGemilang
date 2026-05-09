@@ -1,57 +1,78 @@
-import { Image } from 'expo-image';
-import { StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { View, Text, Image, StyleSheet, ScrollView } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Glow Beauty</Text>
 
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Sandra Aulia</ThemedText>
-        <HelloWave />
-      </ThemedView>
+      <Image
+        source={{
+          uri: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9',
+        }}
+        style={styles.image}
+      />
 
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Nim 23050841</ThemedText>
-      </ThemedView>
+      <Text style={styles.subtitle}>
+        Healthy skin starts with the right skincare ✨
+      </Text>
 
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <ThemedText type="subtitle">Kelas BM2305A</ThemedText>
-        </Link>
-      </ThemedView>
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>Popular Products</Text>
 
-    </ParallaxScrollView>
+        <Text style={styles.item}>💖 Facial Wash</Text>
+        <Text style={styles.item}>💖 Serum Brightening</Text>
+        <Text style={styles.item}>💖 Moisturizer</Text>
+        <Text style={styles.item}>💖 Sunscreen SPF 50</Text>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  container: {
+    flex: 1,
+    backgroundColor: '#fff0f5',
+    padding: 20,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: '#ff69b4',
+    marginBottom: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  image: {
+    width: '100%',
+    height: 220,
+    borderRadius: 20,
+    marginBottom: 20,
+  },
+
+  subtitle: {
+    fontSize: 16,
+    textAlign: 'center',
+    color: '#555',
+    marginBottom: 20,
+  },
+
+  card: {
+    backgroundColor: '#ffffff',
+    padding: 20,
+    borderRadius: 20,
+  },
+
+  cardTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#ff69b4',
+    marginBottom: 12,
+  },
+
+  item: {
+    fontSize: 16,
+    marginBottom: 10,
+    color: '#444',
   },
 });
