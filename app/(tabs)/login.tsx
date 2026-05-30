@@ -1,47 +1,55 @@
 import React, { useState } from 'react';
 import {
-  View,
+  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
+  View,
 } from 'react-native';
 
 export default function LoginScreen() {
-
+  const [namaProduk, setNamaProduk] = useState('');
+  const [hargaProduk, setHargaProduk] = useState('');
   const [message, setMessage] = useState('');
 
-  const handleLogin = () => {
-    setMessage('Login Berhasil!');
+  const handleSimpan = () => {
+    setMessage(
+      'Produk: ' +
+        namaProduk +
+        '\nHarga: Rp ' +
+        hargaProduk +
+        '\nData berhasil ditambahkan!'
+    );
   };
 
   return (
     <View style={styles.container}>
-
-      <Text style={styles.title}>Glow Beauty Login</Text>
+      <Text style={styles.title}>Glow Beauty Product Form</Text>
 
       <TextInput
-        placeholder="Username"
+        placeholder="Nama Produk"
+        value={namaProduk}
+        onChangeText={setNamaProduk}
         style={styles.input}
       />
 
       <TextInput
-        placeholder="Password"
-        secureTextEntry={true}
+        placeholder="Harga Produk"
+        value={hargaProduk}
+        onChangeText={setHargaProduk}
         style={styles.input}
       />
 
       <TouchableOpacity
         style={styles.button}
-        onPress={handleLogin}
+        onPress={handleSimpan}
       >
-        <Text style={styles.buttonText}>Login</Text>
+        <Text style={styles.buttonText}>Simpan Produk</Text>
       </TouchableOpacity>
 
       <Text style={styles.successText}>
         {message}
       </Text>
-
     </View>
   );
 }
@@ -53,40 +61,34 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
-
   title: {
-    fontSize: 30,
+    fontSize: 28,
     fontWeight: 'bold',
     textAlign: 'center',
     color: '#ff69b4',
     marginBottom: 30,
   },
-
   input: {
     backgroundColor: '#dfe7f2',
     padding: 15,
     borderRadius: 15,
     marginBottom: 15,
   },
-
   button: {
     backgroundColor: '#ff69b4',
     padding: 15,
     borderRadius: 15,
   },
-
   buttonText: {
-    color: 'white',
+    color: '#ffffff',
     textAlign: 'center',
     fontWeight: 'bold',
-    fontSize: 16,
   },
-
   successText: {
+    marginTop: 20,
     textAlign: 'center',
     color: 'green',
     fontSize: 18,
-    marginTop: 20,
     fontWeight: 'bold',
   },
 });
