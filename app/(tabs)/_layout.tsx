@@ -1,9 +1,9 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
 
 export default function TabLayout() {
   return (
-    <Tabs>
+    <Tabs screenOptions={{ headerShown: false }}>
+
       <Tabs.Screen
         name="index"
         options={{
@@ -12,18 +12,19 @@ export default function TabLayout() {
       />
 
       <Tabs.Screen
-        name="explore"
+        name="produk"
         options={{
-          title: 'Explore',
+          title: 'Produk',
         }}
       />
 
       <Tabs.Screen
         name="login"
         options={{
-          title: 'Login',
+          title: 'Admin',
         }}
       />
+
     </Tabs>
   );
 }
