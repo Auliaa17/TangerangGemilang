@@ -1,53 +1,34 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+export const C = {
+  // Warna utama — Navy & Hitam
+  purple: '#0f3460',        // Navy gelap (ganti ungu → navy)
+  purpleLight: '#16213e',   // Navy lebih gelap
+  purpleDark: '#0a1628',    // Hampir hitam
+  purpleBg: '#f0f4f8',      // Background abu-abu biru muda
+  purpleSoft: '#dde8f0',    // Soft navy biru
 
-import { Platform } from 'react-native';
+  navy: '#16213e',          // Navy utama
+  navyLight: '#1a2744',     // Navy medium
+  navyBg: '#e8edf5',        // Background navy soft
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+  // Aksen terang
+  accent: '#1e90ff',        // Biru terang untuk highlight
+  accentLight: '#4dabf7',   // Biru terang lebih muda
 
-export const Colors = {
-  light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
-  },
-  dark: {
-    text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
-  },
+  // Netral
+  white: '#ffffff',
+  black: '#0d1117',         // Hitam kebiruan
+  gray: '#5a6a7a',
+  grayLight: '#f0f4f8',
+  grayBorder: '#d0dae6',
+
+  // Status
+  green: '#10b981',
+  greenBg: '#ecfdf5',
+  orange: '#f59e0b',
+  orangeBg: '#fffbeb',
+  red: '#ef4444',
+  redBg: '#fef2f2',
+
+  // Hero gradient simulasi
+  heroGradient: '#0f3460',
 };
-
-export const Fonts = Platform.select({
-  ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
-    sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
-    serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
-    rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
-    mono: 'ui-monospace',
-  },
-  default: {
-    sans: 'normal',
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
-  },
-  web: {
-    sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
-    serif: "Georgia, 'Times New Roman', serif",
-    rounded: "'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif",
-    mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-  },
-});
