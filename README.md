@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
@@ -51,6 +52,9 @@ Join our community of developers creating universal apps.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
 =======
 # GlowBeautyApp
+=======
+# TangerangGemilang
+>>>>>>> f13c107e1f19b927b1ad3cfc45bf8129451059cf
 
 
 
@@ -67,14 +71,22 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
+<<<<<<< HEAD
 git remote add origin https://gitlab.com/auliaasandraa17/glowbeautyapp.git
+=======
+git remote add origin https://gitlab.com/sandraauliaa17/TangerangGemilang.git
+>>>>>>> f13c107e1f19b927b1ad3cfc45bf8129451059cf
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
+<<<<<<< HEAD
 * [Set up project integrations](https://gitlab.com/auliaasandraa17/glowbeautyapp/-/settings/integrations)
+=======
+* [Set up project integrations](https://gitlab.com/sandraauliaa17/TangerangGemilang/-/settings/integrations)
+>>>>>>> f13c107e1f19b927b1ad3cfc45bf8129451059cf
 
 ## Collaborate with your team
 
@@ -143,4 +155,7 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+<<<<<<< HEAD
 >>>>>>> 4fe219e5df272f9f1309a2954900243777184c31
+=======
+>>>>>>> f13c107e1f19b927b1ad3cfc45bf8129451059cf
