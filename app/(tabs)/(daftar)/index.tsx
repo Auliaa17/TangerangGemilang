@@ -1,361 +1,296 @@
 import { useState } from 'react';
 import {
-    ActivityIndicator,
-    KeyboardAvoidingView,
+    Image,
     Platform,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
     TouchableOpacity,
     View,
 } from 'react-native';
-import { C } from '../../../constants/theme';
-import { submitRegistration } from '../../../services/registrations';
+import { router } from 'expo-router';
+import WebContainer from '../../../components/WebContainer';
+import { useColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
+import { useCart } from '../../../contexts/CartContext';
 
-const CATEGORIES  = ['U-12', 'U-14', 'U-16', 'U-18', 'Senior'];
-const POSITIONS   = ['Setter', 'Libero', 'Spiker', 'Blocker', 'Universal'];
-const EXPERIENCES = ['Pemula', 'Menengah', 'Lanjutan'];
+const CATEGORIES = ['Semua', 'Fiksi', 'Non-Fiksi', 'Anak', 'Pendidikan', 'Komik', 'Novel'];
 
-function Chips({
-  options, value, onChange,
-}: { options: string[]; value: string; onChange: (v: string) => void }) {
-  return (
-    <View style={s.chips}>
-      {options.map(opt => (
-        <TouchableOpacity
-          key={opt}
-          style={[s.chip, value === opt && s.chipActive]}
-          onPress={() => onChange(opt)}
-          activeOpacity={0.75}
-        >
-          <Text style={[s.chipText, value === opt && s.chipTextActive]}>{opt}</Text>
-        </TouchableOpacity>
-      ))}
-    </View>
-  );
-}
+const COVER_COLORS = ['#5D4037','#4E342E','#6D4C41','#3E2723','#4A148C','#311B92','#1A237E','#01579B','#00695C','#33691E','#827717','#E65100'];
 
-// ─────────────────────────────────────────────────
-export default function DaftarScreen() {
-  const [step, setStep] = useState(1); // 1 = pribadi, 2 = teknis, 3 = selesai
+const IMG_ANAK = require('../../../assets/images/buku anak.jpg');
+const IMG_LASKAR = require('../../../assets/images/laskar pelangi.jpg');
+const IMG_BUMI = require('../../../assets/images/bumi manusia.jpg');
+const IMG_ATOMIC = require('../../../assets/images/atomic habits.jpg');
+const IMG_PULANG = require('../../../assets/images/pulangtereliye.jpg');
+const IMG_KISAHJAWA = require('../../../assets/images/Kisah Tanah Jawa.jpg');
+const IMG_IPA = require('../../../assets/images/Buku anak ipa.jpg');
+const IMG_DONGENG = require('../../../assets/images/dongeng anak nusantara.jpg');
+const IMG_RONGGENG = require('../../../assets/images/ronggeng dukuh paruk.jpg');
+const IMG_SAPIENS = require('../../../assets/images/sapiens.jpg');
+const IMG_KANCIL = require('../../../assets/images/sikancil dan buaya.jpg');
+const IMG_ONEPIECE = require('../../../assets/images/onepiece.jpg');
+const IMG_MATEMATIKA = require('../../../assets/images/buku matematika.jpg');
 
-  // Step 1
-  const [nama, setNama] = useState('');
-  const [tglLahir, setTglLahir] = useState('');
-  const [gender, setGender] = useState<'Laki-laki' | 'Perempuan' | ''>('');
-  const [noHp, setNoHp] = useState('');
-  const [alamat, setAlamat] = useState('');
-  const [namaOrtu, setNamaOrtu] = useState('');
-  const [hpOrtu, setHpOrtu] = useState('');
+const BOOKS = [
+  { id: '1', title: 'Laskar Pelangi', author: 'Andrea Hirata', price: 'Rp 85.000', category: 'Fiksi', cc: COVER_COLORS[0], rating: '4.8', img: IMG_LASKAR },
+  { id: '2', title: 'Bumi Manusia', author: 'Pramoedya A', price: 'Rp 95.000', category: 'Fiksi', cc: COVER_COLORS[1], rating: '4.7', img: IMG_BUMI },
+  { id: '3', title: 'Atomic Habits', author: 'James Clear', price: 'Rp 120.000', category: 'Non-Fiksi', cc: COVER_COLORS[2], rating: '4.9', img: IMG_ATOMIC },
+  { id: '4', title: 'Pulang', author: 'Tere Liye', price: 'Rp 78.000', category: 'Novel', cc: COVER_COLORS[3], rating: '4.6', img: IMG_PULANG },
+  { id: '5', title: 'Kisah Tanah Jawa', author: 'Bonaventura G', price: 'Rp 92.000', category: 'Komik', cc: COVER_COLORS[4], rating: '4.5', img: IMG_KISAHJAWA },
+  { id: '6', title: 'IPA Kelas 6 SD', author: 'Kemendikbud', price: 'Rp 45.000', category: 'Pendidikan', cc: COVER_COLORS[5], rating: '4.3', img: IMG_IPA },
+  { id: '7', title: 'Dongeng Anak Nusantara', author: 'Tim GMS', price: 'Rp 65.000', category: 'Anak', cc: COVER_COLORS[6], rating: '4.8', img: IMG_DONGENG },
+  { id: '8', title: 'Ronggeng Dukuh Paruk', author: 'Ahmad Tohari', price: 'Rp 88.000', category: 'Fiksi', cc: COVER_COLORS[7], rating: '4.6', img: IMG_RONGGENG },
+  { id: '9', title: 'Sapiens', author: 'Yuval Noah Harari', price: 'Rp 135.000', category: 'Non-Fiksi', cc: COVER_COLORS[8], rating: '4.7', img: IMG_SAPIENS },
+  { id: '10', title: 'Si Kancil & Buaya', author: 'Buku Cerita', price: 'Rp 35.000', category: 'Anak', cc: COVER_COLORS[9], rating: '4.4', img: IMG_KANCIL },
+  { id: '11', title: 'One Piece Vol.1', author: 'Eiichiro Oda', price: 'Rp 42.000', category: 'Komik', cc: COVER_COLORS[10], rating: '4.9', img: IMG_ONEPIECE },
+  { id: '12', title: 'Matematika SMA', author: 'Kemendikbud', price: 'Rp 55.000', category: 'Pendidikan', cc: COVER_COLORS[11], rating: '4.2', img: IMG_MATEMATIKA },
+];
 
-  // Step 2
-  const [category, setCategory] = useState('');
-  const [position, setPosition] = useState('');
-  const [experience, setExperience] = useState('Pemula');
+export default function CatalogScreen() {
+  const c = useColors();
+  const [activeCat, setActiveCat] = useState('Semua');
+  const [search, setSearch] = useState('');
+  const { addItem, count } = useCart();
 
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const parsePrice = (p: string) => Number(p.replace(/[^0-9]/g, ''));
 
-  const nextStep = () => {
-    setError('');
-    if (!nama.trim()) { setError('Nama wajib diisi'); return; }
-    if (!tglLahir.trim()) { setError('Tanggal lahir wajib diisi'); return; }
-    if (!gender) { setError('Pilih jenis kelamin'); return; }
-    if (!noHp.trim()) { setError('Nomor HP wajib diisi'); return; }
-    if (!alamat.trim()) { setError('Alamat wajib diisi'); return; }
-    if (!namaOrtu.trim()) { setError('Nama orang tua wajib diisi'); return; }
-    if (!hpOrtu.trim()) { setError('HP orang tua wajib diisi'); return; }
-    setStep(2);
-  };
-
-  const submit = async () => {
-    setError('');
-    if (!category) { setError('Pilih kategori usia'); return; }
-    if (!position) { setError('Pilih posisi'); return; }
-    setLoading(true);
-    try {
-      await submitRegistration({
-        full_name: nama.trim(),
-        birth_date: tglLahir.trim(),
-        gender,
-        address: alamat.trim(),
-        phone: noHp.trim(),
-        parent_name: namaOrtu.trim(),
-        parent_phone: hpOrtu.trim(),
-        category,
-        position,
-        experience,
-        school: null,
-        notes: null,
-      });
-      setStep(3);
-    } catch (e: any) {
-      setError(e?.message ?? 'Gagal mengirim pendaftaran');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const reset = () => {
-    setNama(''); setTglLahir(''); setGender(''); setNoHp('');
-    setAlamat(''); setNamaOrtu(''); setHpOrtu('');
-    setCategory(''); setPosition(''); setExperience('Pemula');
-    setError(''); setStep(1);
-  };
+  const filtered = BOOKS.filter(b => {
+    const matchCat = activeCat === 'Semua' || b.category === activeCat;
+    const matchSearch = b.title.toLowerCase().includes(search.toLowerCase()) ||
+      b.author.toLowerCase().includes(search.toLowerCase());
+    return matchCat && matchSearch;
+  });
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView style={s.container} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
-        {/* Header */}
-        <View style={s.hero}>
-          <Text style={s.heroTitle}>📝  Pendaftaran Atlet</Text>
-          <Text style={s.heroSub}>Sekolah Bola Voli Tangerang Gemilang</Text>
-          {/* Progress */}
-          {step < 3 && (
-            <View style={s.progress}>
-              {[1, 2].map(n => (
-                <View key={n} style={s.progressItem}>
-                  <View style={[s.progressDot, step >= n && s.progressDotActive]}>
-                    <Text style={[s.progressNum, step >= n && s.progressNumActive]}>{n}</Text>
-                  </View>
-                  <Text style={[s.progressLabel, step >= n && s.progressLabelActive]}>
-                    {n === 1 ? 'Data Diri' : 'Info Teknis'}
-                  </Text>
-                  {n < 2 && <View style={[s.progressLine, step >= 2 && s.progressLineActive]} />}
-                </View>
-              ))}
-            </View>
-          )}
+    <View style={s.wrapper}>
+    <WebContainer>
+      <View style={s.container}>
+      <View style={s.hero}>
+        <View style={s.heroGlow} />
+        <View style={s.heroTopRow}>
+          <View style={{ flex: 1 }}>
+            <Text style={s.heroTitle}>📚 Katalog Buku</Text>
+            <Text style={s.heroSub}>Temukan buku favoritmu</Text>
+          </View>
+          <TouchableOpacity style={s.cartBtn} onPress={() => router.push('/(tabs)/(daftar)/checkout' as any)} activeOpacity={0.8}>
+            <Text style={s.cartIcon}>🛒</Text>
+            {count > 0 && (
+              <View style={s.cartBadge}>
+                <Text style={s.cartBadgeText}>{count}</Text>
+              </View>
+            )}
+          </TouchableOpacity>
         </View>
+        <TextInput
+          style={s.searchInput}
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Cari judul atau penulis..."
+          placeholderTextColor={c.textMuted}
+        />
+      </View>
 
-        <View style={s.body}>
-          {/* ── STEP 3 SUCCESS ── */}
-          {step === 3 && (
-            <View style={s.successBox}>
-              <Text style={s.successEmoji}>🎉</Text>
-              <Text style={s.successTitle}>Pendaftaran Berhasil!</Text>
-              <Text style={s.successText}>
-                Terima kasih, <Text style={{ color: C.accentLight, fontWeight: '800' }}>{nama}</Text>!{'\n'}
-                Pendaftaran Anda telah dikirim. Tim kami akan menghubungi Anda melalui WhatsApp <Text style={{ color: C.accentLight }}>{noHp}</Text> untuk konfirmasi lebih lanjut.
-              </Text>
-              <View style={s.successCard}>
-                <Row label="Nama" value={nama} />
-                <Row label="Kategori" value={category} />
-                <Row label="Posisi" value={position} />
-                <Row label="Pengalaman" value={experience} />
-              </View>
-              <TouchableOpacity style={s.btnPrimary} onPress={reset}>
-                <Text style={s.btnPrimaryText}>Daftar Lagi</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-
-          {/* ── STEP 1 ── */}
-          {step === 1 && (
-            <View>
-              <Text style={s.stepTitle}>Data Diri Atlet</Text>
-
-              <Label text="Nama Lengkap *" />
-              <TextInput style={s.input} value={nama} onChangeText={setNama} placeholder="Nama lengkap atlet" placeholderTextColor="#3a5a7a" />
-
-              <Label text="Tanggal Lahir *" />
-              <TextInput style={s.input} value={tglLahir} onChangeText={setTglLahir} placeholder="YYYY-MM-DD  (cth: 2012-03-15)" placeholderTextColor="#3a5a7a" />
-
-              <Label text="Jenis Kelamin *" />
-              <View style={s.genderRow}>
-                {(['Laki-laki', 'Perempuan'] as const).map(g => (
-                  <TouchableOpacity
-                    key={g}
-                    style={[s.genderBtn, gender === g && s.genderBtnActive]}
-                    onPress={() => setGender(g)}
-                    activeOpacity={0.8}
-                  >
-                    <Text style={[s.genderText, gender === g && s.genderTextActive]}>
-                      {g === 'Laki-laki' ? '♂  Laki-laki' : '♀  Perempuan'}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-
-              <Label text="Nomor HP / WhatsApp *" />
-              <TextInput style={s.input} value={noHp} onChangeText={setNoHp} placeholder="08xxxxxxxxxx" placeholderTextColor="#3a5a7a" keyboardType="phone-pad" />
-
-              <Label text="Alamat *" />
-              <TextInput style={[s.input, s.textarea]} value={alamat} onChangeText={setAlamat} placeholder="Alamat lengkap" placeholderTextColor="#3a5a7a" multiline numberOfLines={3} textAlignVertical="top" />
-
-              <Text style={s.dividerLabel}>─── Data Orang Tua / Wali ───</Text>
-
-              <Label text="Nama Orang Tua *" />
-              <TextInput style={s.input} value={namaOrtu} onChangeText={setNamaOrtu} placeholder="Nama orang tua atau wali" placeholderTextColor="#3a5a7a" />
-
-              <Label text="HP Orang Tua *" />
-              <TextInput style={s.input} value={hpOrtu} onChangeText={setHpOrtu} placeholder="08xxxxxxxxxx" placeholderTextColor="#3a5a7a" keyboardType="phone-pad" />
-
-              {error !== '' && <View style={s.errBox}><Text style={s.errText}>⚠️  {error}</Text></View>}
-
-              <TouchableOpacity style={s.btnPrimary} onPress={nextStep} activeOpacity={0.85}>
-                <Text style={s.btnPrimaryText}>Lanjut  →</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-
-          {/* ── STEP 2 ── */}
-          {step === 2 && (
-            <View>
-              <Text style={s.stepTitle}>Informasi Teknis</Text>
-
-              <Label text="Kategori Usia *" />
-              <Chips options={CATEGORIES} value={category} onChange={setCategory} />
-
-              <Label text="Posisi Bermain *" />
-              <Chips options={POSITIONS} value={position} onChange={setPosition} />
-
-              <Label text="Tingkat Pengalaman" />
-              <Chips options={EXPERIENCES} value={experience} onChange={setExperience} />
-
-              {/* Info box posisi */}
-              <View style={s.infoBox}>
-                <Text style={s.infoText}>💡  <Text style={{ fontWeight: '700' }}>Setter</Text> — pengumpan bola.  <Text style={{ fontWeight: '700' }}>Libero</Text> — bertahan.  <Text style={{ fontWeight: '700' }}>Spiker</Text> — penyerang.  <Text style={{ fontWeight: '700' }}>Blocker</Text> — pemblok.  <Text style={{ fontWeight: '700' }}>Universal</Text> — serba bisa.</Text>
-              </View>
-
-              {error !== '' && <View style={s.errBox}><Text style={s.errText}>⚠️  {error}</Text></View>}
-
-              <View style={s.btnRow}>
-                <TouchableOpacity style={s.btnSecondary} onPress={() => { setStep(1); setError(''); }} activeOpacity={0.8}>
-                  <Text style={s.btnSecondaryText}>←  Kembali</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={[s.btnPrimary, { flex: 1.6 }, loading && s.btnDisabled]}
-                  onPress={submit} disabled={loading} activeOpacity={0.85}
-                >
-                  {loading
-                    ? <ActivityIndicator color="#fff" size="small" />
-                    : <Text style={s.btnPrimaryText}>Kirim Pendaftaran 🏐</Text>}
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
-
-          <View style={{ height: 40 }} />
-        </View>
+      <ScrollView
+        horizontal showsHorizontalScrollIndicator={false}
+        style={s.filterBar} contentContainerStyle={s.filterContent}
+      >
+        {CATEGORIES.map(f => (
+          <TouchableOpacity
+            key={f}
+            style={[s.chip, activeCat === f && s.chipActive]}
+            onPress={() => setActiveCat(f)}
+            activeOpacity={0.75}
+          >
+            <Text style={[s.chipText, activeCat === f && s.chipTextActive]}>{f}</Text>
+          </TouchableOpacity>
+        ))}
       </ScrollView>
-    </KeyboardAvoidingView>
-  );
-}
 
-function Label({ text }: { text: string }) {
-  return <Text style={s.label}>{text}</Text>;
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={s.successRow}>
-      <Text style={s.successRowLabel}>{label}</Text>
-      <Text style={s.successRowValue}>{value}</Text>
+      <ScrollView
+        style={s.list} contentContainerStyle={s.listContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={s.grid}>
+          {filtered.length === 0 ? (
+            <View style={s.center}>
+              <Text style={{ fontSize: 48, marginBottom: 12 }}>📭</Text>
+              <Text style={s.emptyTitle}>Buku Tidak Ditemukan</Text>
+              <Text style={s.emptyText}>Coba kata kunci lain atau pilih kategori berbeda</Text>
+            </View>
+          ) : (
+            filtered.map(book => (
+              <TouchableOpacity key={book.id} style={s.bookCard} activeOpacity={0.85}
+                onPress={() => alert(`📖 ${book.title}\nRp ${book.price}\nPenulis: ${book.author}`)}>
+                {book.img ? (
+                  <Image source={book.img} style={s.bookCoverImg} resizeMode="cover" />
+                ) : (
+                  <View style={[s.bookCoverWrap, { backgroundColor: book.cc }]}>
+                    <View style={s.bookCoverDeco} />
+                    <Text style={s.bookCoverTitle} numberOfLines={2}>{book.title}</Text>
+                    <Text style={s.bookCoverAuthor} numberOfLines={1}>{book.author}</Text>
+                  </View>
+                )}
+                <View style={s.bookInfo}>
+                  <Text style={s.bookTitle} numberOfLines={1}>{book.title}</Text>
+                  <Text style={s.bookAuthor} numberOfLines={1}>{book.author}</Text>
+                  <View style={s.bookBottom}>
+                    <Text style={s.bookPrice}>{book.price}</Text>
+                    <View style={s.ratingBadge}>
+                      <Text style={s.ratingText}>⭐ {book.rating}</Text>
+                    </View>
+                  </View>
+                  <View style={s.bookActions}>
+                    <TouchableOpacity style={s.beliBtn} onPress={() => {
+                      addItem({
+                        id: book.id, title: book.title,
+                        author: book.author, price: book.price,
+                        priceNum: parsePrice(book.price),
+                      });
+                      router.push('/(tabs)/(daftar)/checkout' as any);
+                    }} activeOpacity={0.85}>
+                      <Text style={s.beliBtnText}>Beli Sekarang</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={s.addBtn} onPress={() => {
+                      addItem({
+                        id: book.id, title: book.title,
+                        author: book.author, price: book.price,
+                        priceNum: parsePrice(book.price),
+                      });
+                    }} activeOpacity={0.7}>
+                      <Text style={s.addBtnText}>+</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            ))
+          )}
+        </View>
+        <View style={{ height: 32 }} />
+      </ScrollView>
+    </View>
+    </WebContainer>
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.black },
+const s = useStyles((c) => ({
+  wrapper: { flex: 1, backgroundColor: c.black },
+  container: { flex: 1 },
 
   hero: {
-    backgroundColor: C.purpleLight,
-    paddingTop: 52, paddingBottom: 24, paddingHorizontal: 20,
-    borderBottomLeftRadius: 28, borderBottomRightRadius: 28,
+    backgroundColor: c.purpleLight,
+    paddingTop: 52, paddingBottom: 16, paddingHorizontal: 20,
+    borderBottomLeftRadius: 24, borderBottomRightRadius: 24,
+    position: 'relative',
+    overflow: 'hidden',
   },
-  heroTitle: { fontSize: 22, fontWeight: '900', color: '#fff', marginBottom: 4 },
-  heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 20 },
-
-  progress: { flexDirection: 'row', alignItems: 'center', gap: 0 },
-  progressItem: { flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 },
-  progressDot: {
-    width: 28, height: 28, borderRadius: 14,
+  heroTopRow: {
+    flexDirection: 'row', alignItems: 'flex-start',
+    marginBottom: 14,
+  },
+  cartBtn: {
+    width: 40, height: 40, borderRadius: 20,
     backgroundColor: 'rgba(255,255,255,0.15)',
     alignItems: 'center', justifyContent: 'center',
-    borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.3)',
+    ...(Platform.OS === 'web' ? { cursor: 'pointer' as any } : {}),
   },
-  progressDotActive: { backgroundColor: C.accent, borderColor: C.accent },
-  progressNum: { fontSize: 12, fontWeight: '800', color: 'rgba(255,255,255,0.5)' },
-  progressNumActive: { color: '#fff' },
-  progressLabel: { fontSize: 11, fontWeight: '600', color: 'rgba(255,255,255,0.45)' },
-  progressLabelActive: { color: 'rgba(255,255,255,0.85)' },
-  progressLine: { flex: 1, height: 2, backgroundColor: 'rgba(255,255,255,0.15)', marginHorizontal: 4 },
-  progressLineActive: { backgroundColor: C.accent },
-
-  body: { padding: 16, paddingTop: 20 },
-  stepTitle: { fontSize: 18, fontWeight: '800', color: '#fff', marginBottom: 20 },
-
-  label: { fontSize: 13, fontWeight: '700', color: '#9ab4cc', marginBottom: 7, marginTop: 4 },
-  input: {
-    backgroundColor: '#111c2d', borderRadius: 12, padding: 14,
-    fontSize: 14, color: '#fff', marginBottom: 14,
-    borderWidth: 1.5, borderColor: '#1e3050',
+  cartIcon: { fontSize: 20 },
+  cartBadge: {
+    position: 'absolute', top: -4, right: -4,
+    backgroundColor: '#ef4444', borderRadius: 10,
+    width: 20, height: 20, alignItems: 'center', justifyContent: 'center',
   },
-  textarea: { height: 86, paddingTop: 12 },
-
-  genderRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  genderBtn: {
-    flex: 1, paddingVertical: 13, borderRadius: 12,
-    borderWidth: 1.5, borderColor: '#1e3050',
-    alignItems: 'center', backgroundColor: '#111c2d',
+  cartBadgeText: { color: '#fff', fontSize: 11, fontWeight: '900' },
+  heroGlow: {
+    position: 'absolute',
+    top: -60,
+    right: -40,
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    backgroundColor: c.accent,
+    opacity: 0.08,
   },
-  genderBtnActive: { backgroundColor: C.accent, borderColor: C.accent },
-  genderText: { fontSize: 14, fontWeight: '700', color: '#5a7a9a' },
-  genderTextActive: { color: '#fff' },
+  heroTitle: { fontSize: 22, fontWeight: '900', color: c.textPrimary, marginBottom: 4 },
+  heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 14 },
+  searchInput: {
+    backgroundColor: c.surface, borderRadius: 14, padding: 12,
+    fontSize: 14, color: c.textPrimary,
+    borderWidth: 1.5, borderColor: c.surfaceBorder,
+  },
 
-  dividerLabel: { fontSize: 12, color: '#3a5a7a', textAlign: 'center', marginVertical: 16, letterSpacing: 1 },
-
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 },
+  filterBar: { maxHeight: 50, marginVertical: 12 },
+  filterContent: { paddingHorizontal: 16, gap: 8, alignItems: 'center' },
   chip: {
-    paddingVertical: 9, paddingHorizontal: 18, borderRadius: 24,
-    backgroundColor: '#111c2d', borderWidth: 1.5, borderColor: '#1e3050',
+    paddingVertical: 7, paddingHorizontal: 18, borderRadius: 20,
+    backgroundColor: c.surface, borderWidth: 1, borderColor: c.surfaceBorder,
+    ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}),
   },
-  chipActive: { backgroundColor: C.accent, borderColor: C.accent },
-  chipText: { fontSize: 13, fontWeight: '700', color: '#5a7a9a' },
-  chipTextActive: { color: '#fff' },
+  chipActive: { backgroundColor: c.accent, borderColor: c.accent },
+  chipText: { fontSize: 13, fontWeight: '600', color: c.textMuted },
+  chipTextActive: { color: c.white, fontWeight: '700' },
 
-  infoBox: {
-    backgroundColor: '#0d1829', borderRadius: 12, padding: 14,
-    marginBottom: 20, borderWidth: 1, borderColor: '#1e3050',
-  },
-  infoText: { fontSize: 12, color: '#7a9ab8', lineHeight: 19 },
+  center: { alignItems: 'center', paddingVertical: 60 },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: c.textPrimary, marginBottom: 6 },
+  emptyText: { color: c.textSecondary, fontSize: 13, textAlign: 'center' },
 
-  errBox: {
-    backgroundColor: '#1a0e0e', borderRadius: 12, padding: 13,
-    marginBottom: 14, borderWidth: 1, borderColor: '#5a1a1a',
-  },
-  errText: { color: '#ff7a7a', fontSize: 13, fontWeight: '600' },
+  list: { flex: 1 },
+  listContent: { paddingHorizontal: 12, paddingTop: 4 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
 
-  btnPrimary: {
-    backgroundColor: C.accent, paddingVertical: 15, borderRadius: 16,
-    alignItems: 'center', justifyContent: 'center',
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4, shadowRadius: 8, elevation: 5,
+  bookCard: {
+    width: '48%', backgroundColor: c.surface, borderRadius: 16,
+    overflow: 'hidden', borderWidth: 1, borderColor: c.surfaceBorder,
+    marginBottom: 4,
+    position: 'relative',
   },
-  btnDisabled: { opacity: 0.6 },
-  btnPrimaryText: { color: '#fff', fontWeight: '900', fontSize: 15 },
-  btnSecondary: {
-    flex: 1, paddingVertical: 15, borderRadius: 16, alignItems: 'center',
-    backgroundColor: '#111c2d', borderWidth: 1.5, borderColor: '#1e3050',
+  bookCoverWrap: {
+    height: 120, padding: 10,
+    justifyContent: 'flex-end',
+    position: 'relative',
   },
-  btnSecondaryText: { color: '#9ab4cc', fontWeight: '700', fontSize: 14 },
-  btnRow: { flexDirection: 'row', gap: 10 },
+  bookCoverDeco: {
+    position: 'absolute', top: 8, left: 0, right: 0,
+    height: 2, backgroundColor: 'rgba(255,255,255,0.2)',
+    marginHorizontal: 8,
+  },
+  bookCoverTitle: {
+    fontSize: 14, fontWeight: '800', color: '#FFF8E1',
+    lineHeight: 17, marginBottom: 2,
+  },
+  bookCoverAuthor: {
+    fontSize: 10, color: 'rgba(255,248,225,0.6)',
+    fontWeight: '600', marginBottom: 2,
+  },
+  bookCoverImg: {
+    width: '100%', height: 140,
+  },
+  bookInfo: { padding: 10 },
+  bookTitle: { fontSize: 13, fontWeight: '800', color: c.textPrimary, marginBottom: 2 },
+  bookAuthor: { fontSize: 11, color: c.textMuted, marginBottom: 6 },
+  bookBottom: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  bookPrice: { fontSize: 13, fontWeight: '900', color: c.accent },
+  ratingBadge: {
+    backgroundColor: c.purpleDark, borderRadius: 6,
+    paddingHorizontal: 6, paddingVertical: 2,
+  },
+  ratingText: { fontSize: 10, color: c.textSecondary, fontWeight: '700' },
 
-  // Success
-  successBox: { alignItems: 'center', paddingVertical: 10 },
-  successEmoji: { fontSize: 64, marginBottom: 16 },
-  successTitle: { fontSize: 24, fontWeight: '900', color: '#fff', marginBottom: 10 },
-  successText: { fontSize: 14, color: '#9ab4cc', textAlign: 'center', lineHeight: 22, marginBottom: 20 },
-  successCard: {
-    width: '100%', backgroundColor: '#111c2d', borderRadius: 16,
-    padding: 16, marginBottom: 24, borderWidth: 1, borderColor: '#1e2d42',
+  bookActions: {
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    marginTop: 8,
   },
-  successRow: {
-    flexDirection: 'row', justifyContent: 'space-between',
-    paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#1e2d42',
+  beliBtn: {
+    flex: 1, backgroundColor: c.accent, borderRadius: 8,
+    paddingVertical: 7, alignItems: 'center',
+    ...(Platform.OS === 'web' ? { cursor: 'pointer' as any } : {}),
   },
-  successRowLabel: { fontSize: 13, color: '#5a7a9a', fontWeight: '600' },
-  successRowValue: { fontSize: 13, color: '#fff', fontWeight: '700' },
-});
+  beliBtnText: { color: c.white, fontSize: 11, fontWeight: '800' },
+  addBtn: {
+    width: 30, height: 30, borderRadius: 8,
+    backgroundColor: c.surfaceBorder, alignItems: 'center', justifyContent: 'center',
+    ...(Platform.OS === 'web' ? { cursor: 'pointer' as any } : {}),
+  },
+  addBtnText: { color: c.textPrimary, fontWeight: '800', fontSize: 16, lineHeight: 18 },
+}));

@@ -1,98 +1,60 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
-    ActivityIndicator,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { C } from '../../../constants/theme';
-import { getSchedules, type Schedule } from '../../../services/schedules';
+import { router } from 'expo-router';
+import WebContainer from '../../../components/WebContainer';
+import { useColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
+import { useCart } from '../../../contexts/CartContext';
 
-const FILTERS = ['Semua', 'Selasa', 'Rabu', 'Kamis', 'Sabtu', 'Minggu'];
-
-const DAY_COLORS: Record<string, string> = {
-  'Selasa': '#0d47a1',
-  'Rabu':   '#1565c0',
-  'Kamis':  '#0f3460',
-  'Sabtu':  '#16213e',
-  'Minggu': '#0a1628',
+type Order = {
+  id: string;
+  date: string;
+  items: string;
+  total: string;
+  status: 'dibuat' | 'diproses' | 'dikirim' | 'selesai' | 'dibatalkan';
+  emoji: string;
 };
 
-const LOCATION_ICON: Record<string, string> = {
-  'GOR PWS':      '🏟️',
-  'GOR Sudirman': '🏛️',
+const STATUS_MAP: Record<string, { label: string; color: string }> = {
+  'dibuat': { label: 'Dibuat', color: '#8b5cf6' },
+  'diproses': { label: 'Diproses', color: '#f59e0b' },
+  'dikirim': { label: 'Dikirim', color: '#3b82f6' },
+  'selesai': { label: 'Selesai', color: '#10b981' },
+  'dibatalkan': { label: 'Dibatalkan', color: '#ef4444' },
 };
 
-function ScheduleCard({ item }: { item: Schedule }) {
-  const color = DAY_COLORS[item.day] ?? C.purpleLight;
-  const locIcon = LOCATION_ICON[item.location] ?? '📍';
+const FILTERS = ['Semua', 'Dibuat', 'Diproses', 'Dikirim', 'Selesai'];
+
+export default function OrdersScreen() {
+  const c = useColors();
+  const [activeFilter, setActiveFilter] = useState('Semua');
+  const { orders } = useCart();
+
+  const allOrders: Order[] = orders.map(o => ({
+    id: o.id, date: o.date, items: o.items,
+    total: o.total, status: o.status, emoji: o.emoji,
+  }));
+
+  const filtered = activeFilter === 'Semua'
+    ? allOrders
+    : allOrders.filter(o => STATUS_MAP[o.status]?.label === activeFilter);
 
   return (
-    <View style={s.card}>
-      <View style={[s.stripe, { backgroundColor: color }]} />
-      <View style={s.cardBody}>
-        {/* Hari + Waktu */}
-        <View style={s.cardHeader}>
-          <View style={[s.dayBadge, { backgroundColor: color }]}>
-            <Text style={s.dayText}>{item.day}</Text>
-          </View>
-          <Text style={s.timeText}>{item.time_start} – {item.time_end}</Text>
-        </View>
-
-        {/* Nama kelompok */}
-        <Text style={s.title}>{item.title}</Text>
-
-        {/* Detail */}
-        <Text style={s.meta}>{locIcon}  {item.location}</Text>
-        <Text style={s.meta}>👤  {item.coach}</Text>
-      </View>
-    </View>
-  );
-}
-
-export default function JadwalScreen() {
-  const [schedules, setSchedules] = useState<Schedule[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [activeDay, setActiveDay] = useState('Semua');
-
-  const load = async (day: string) => {
-    setLoading(true);
-    setError('');
-    try {
-      // API filter by category — kita pakai day sebagai filter manual di frontend
-      const res = await getSchedules();
-      const all = res.schedules;
-      const filtered = day === 'Semua'
-        ? all
-        : all.filter(s => s.day === day);
-      // Urutkan: Selasa → Rabu → Kamis → Sabtu → Minggu
-      const ORDER = ['Selasa', 'Rabu', 'Kamis', 'Sabtu', 'Minggu'];
-      filtered.sort((a, b) => ORDER.indexOf(a.day) - ORDER.indexOf(b.day));
-      setSchedules(filtered);
-    } catch (e: any) {
-      setError(e?.message ?? 'Gagal memuat jadwal');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => { load('Semua'); }, []);
-
-  return (
-    <View style={s.container}>
-      {/* Hero */}
+    <View style={s.wrapper}>
+    <WebContainer>
+      <View style={s.container}>
       <View style={s.hero}>
-        <Text style={s.heroTitle}>📅  Jadwal Latihan</Text>
-        <Text style={s.heroSub}>Sekolah Bola Voli Tangerang Gemilang</Text>
-        <View style={s.heroInfoRow}>
-          <Text style={s.heroInfo}>🏟️ GOR PWS  ·  🏛️ GOR Sudirman</Text>
-        </View>
+        <View style={s.heroGlow} />
+        <Text style={s.heroTitle}>📦 Pesanan Saya</Text>
+        <Text style={s.heroSub}>{allOrders.length} pesanan total</Text>
       </View>
 
-      {/* Filter hari */}
       <ScrollView
         horizontal showsHorizontalScrollIndicator={false}
         style={s.filterBar} contentContainerStyle={s.filterContent}
@@ -100,97 +62,137 @@ export default function JadwalScreen() {
         {FILTERS.map(f => (
           <TouchableOpacity
             key={f}
-            style={[s.chip, activeDay === f && s.chipActive]}
-            onPress={() => { setActiveDay(f); load(f); }}
+            style={[s.chip, activeFilter === f && s.chipActive]}
+            onPress={() => setActiveFilter(f)}
             activeOpacity={0.75}
           >
-            <Text style={[s.chipText, activeDay === f && s.chipTextActive]}>{f}</Text>
+            <Text style={[s.chipText, activeFilter === f && s.chipTextActive]}>{f}</Text>
           </TouchableOpacity>
         ))}
       </ScrollView>
 
-      {/* Konten */}
-      {loading ? (
-        <View style={s.center}>
-          <ActivityIndicator color={C.accent} size="large" />
-          <Text style={s.loadingText}>Memuat jadwal...</Text>
-        </View>
-      ) : error ? (
-        <View style={s.center}>
-          <Text style={s.errorEmoji}>😕</Text>
-          <Text style={s.errorText}>{error}</Text>
-          <TouchableOpacity style={s.retryBtn} onPress={() => load(activeDay)}>
-            <Text style={s.retryText}>Coba Lagi</Text>
-          </TouchableOpacity>
-        </View>
-      ) : schedules.length === 0 ? (
-        <View style={s.center}>
-          <Text style={s.emptyEmoji}>📋</Text>
-          <Text style={s.emptyTitle}>Belum Ada Jadwal</Text>
-          <Text style={s.emptyText}>Tidak ada jadwal untuk hari ini.</Text>
-        </View>
-      ) : (
-        <ScrollView
-          style={s.list} contentContainerStyle={s.listContent}
-          showsVerticalScrollIndicator={false}
-        >
-          <Text style={s.countText}>{schedules.length} sesi latihan</Text>
-          {schedules.map(item => <ScheduleCard key={item.id} item={item} />)}
-          <View style={{ height: 32 }} />
-        </ScrollView>
-      )}
+      <View style={s.flowGuide}>
+        {['📝 Dibuat', '⏳ Diproses', '📦 Dikirim', '✅ Selesai'].map((label, i) => (
+          <View key={label} style={s.flowSeg}>
+            <Text style={s.flowLabel}>{label}</Text>
+            {i < 3 && <View style={s.flowArrow}><Text style={s.flowArrowText}>→</Text></View>}
+          </View>
+        ))}
+      </View>
+
+      <ScrollView
+        style={s.list} contentContainerStyle={s.listContent}
+        showsVerticalScrollIndicator={false}
+      >
+        {filtered.length === 0 ? (
+          <View style={s.center}>
+            <Text style={{ fontSize: 48, marginBottom: 12 }}>📭</Text>
+            <Text style={s.emptyTitle}>Belum Ada Pesanan</Text>
+            <Text style={s.emptyText}>Kamu belum memiliki pesanan dengan status ini</Text>
+          </View>
+        ) : (
+            filtered.map(order => {
+            const st = STATUS_MAP[order.status];
+            return (
+              <TouchableOpacity key={order.id} style={s.card} activeOpacity={0.85}
+                onPress={() => router.push({ pathname: '/(tabs)/(jadwal)/detail', params: { id: order.id } })}>
+                <View style={s.cardHeader}>
+                  <View style={s.cardLeft}>
+                    <Text style={s.cardEmoji}>{order.emoji}</Text>
+                    <View>
+                      <Text style={s.cardId}>{order.id}</Text>
+                      <Text style={s.cardDate}>{order.date}</Text>
+                    </View>
+                  </View>
+                  <View style={[s.statusBadge, { backgroundColor: st.color + '20', borderColor: st.color }]}>
+                    <Text style={[s.statusText, { color: st.color }]}>{st.label}</Text>
+                  </View>
+                </View>
+                <Text style={s.cardItems}>{order.items}</Text>
+                <Text style={s.cardTotal}>{order.total}</Text>
+              </TouchableOpacity>
+            );
+          })
+        )}
+        <View style={{ height: 32 }} />
+      </ScrollView>
+    </View>
+    </WebContainer>
     </View>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.black },
+const s = useStyles((c) => ({
+  wrapper: { flex: 1, backgroundColor: c.black },
+  container: { flex: 1 },
 
   hero: {
-    backgroundColor: C.purpleLight,
+    backgroundColor: c.purpleLight,
     paddingTop: 52, paddingBottom: 20, paddingHorizontal: 20,
     borderBottomLeftRadius: 24, borderBottomRightRadius: 24,
+    position: 'relative',
+    overflow: 'hidden',
   },
-  heroTitle: { fontSize: 22, fontWeight: '900', color: '#fff', marginBottom: 4 },
-  heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 10 },
-  heroInfoRow: {},
-  heroInfo: { fontSize: 12, color: 'rgba(255,255,255,0.5)' },
+  heroGlow: {
+    position: 'absolute',
+    top: -60,
+    right: -40,
+    width: 180,
+    height: 180,
+    borderRadius: 90,
+    backgroundColor: c.accent,
+    opacity: 0.08,
+  },
+  heroTitle: { fontSize: 22, fontWeight: '900', color: c.textPrimary, marginBottom: 4 },
+  heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)' },
 
-  filterBar: { maxHeight: 54, marginTop: 14 },
+  filterBar: { maxHeight: 50, marginVertical: 14 },
   filterContent: { paddingHorizontal: 16, gap: 8, alignItems: 'center' },
   chip: {
-    paddingVertical: 8, paddingHorizontal: 18, borderRadius: 24,
-    backgroundColor: '#111c2d', borderWidth: 1.5, borderColor: '#1e3050',
+    paddingVertical: 7, paddingHorizontal: 18, borderRadius: 20,
+    backgroundColor: c.surface, borderWidth: 1, borderColor: c.surfaceBorder,
+    ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}),
   },
-  chipActive: { backgroundColor: C.accent, borderColor: C.accent },
-  chipText: { fontSize: 13, fontWeight: '700', color: '#5a7a9a' },
-  chipTextActive: { color: '#fff' },
+  chipActive: { backgroundColor: c.accent, borderColor: c.accent },
+  chipText: { fontSize: 13, fontWeight: '600', color: c.textMuted },
+  chipTextActive: { color: c.white, fontWeight: '700' },
 
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28 },
-  loadingText: { marginTop: 12, color: '#7a9ab8', fontSize: 14 },
-  errorEmoji: { fontSize: 44, marginBottom: 10 },
-  errorText: { color: C.red, fontSize: 14, fontWeight: '600', textAlign: 'center', marginBottom: 16 },
-  retryBtn: { backgroundColor: C.accent, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 14 },
-  retryText: { color: '#fff', fontWeight: '700' },
-  emptyEmoji: { fontSize: 48, marginBottom: 12 },
-  emptyTitle: { fontSize: 17, fontWeight: '800', color: '#fff', marginBottom: 6 },
-  emptyText: { color: '#7a9ab8', fontSize: 13, textAlign: 'center' },
+  center: { alignItems: 'center', paddingVertical: 60 },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: c.textPrimary, marginBottom: 6 },
+  emptyText: { color: c.textSecondary, fontSize: 13, textAlign: 'center' },
 
   list: { flex: 1 },
-  listContent: { padding: 16 },
-  countText: { fontSize: 12, color: '#3a5a7a', fontWeight: '600', marginBottom: 12 },
+  listContent: { paddingHorizontal: 16, paddingTop: 4 },
 
   card: {
-    flexDirection: 'row', backgroundColor: '#111c2d', borderRadius: 16,
-    marginBottom: 10, overflow: 'hidden',
-    borderWidth: 1, borderColor: '#1e2d42',
+    backgroundColor: c.surface, borderRadius: 14, padding: 14,
+    marginBottom: 10, borderWidth: 1, borderColor: c.surfaceBorder,
   },
-  stripe: { width: 5 },
-  cardBody: { flex: 1, padding: 13 },
-  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  dayBadge: { borderRadius: 8, paddingVertical: 4, paddingHorizontal: 10 },
-  dayText: { color: '#fff', fontSize: 11, fontWeight: '800' },
-  timeText: { fontSize: 13, fontWeight: '800', color: C.accentLight },
-  title: { fontSize: 14, fontWeight: '800', color: '#e8f0fe', marginBottom: 6 },
-  meta: { fontSize: 12, color: '#7a9ab8', lineHeight: 18 },
-});
+  cardHeader: {
+    flexDirection: 'row', justifyContent: 'space-between',
+    alignItems: 'flex-start', marginBottom: 8,
+  },
+  cardLeft: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cardEmoji: { fontSize: 28 },
+  cardId: { fontSize: 14, fontWeight: '800', color: c.textPrimary, marginBottom: 2 },
+  cardDate: { fontSize: 11, color: c.textMuted },
+  statusBadge: {
+    borderWidth: 1, borderRadius: 8,
+    paddingHorizontal: 9, paddingVertical: 4,
+  },
+  statusText: { fontSize: 11, fontWeight: '800' },
+  cardItems: { fontSize: 12, color: c.textSecondary, marginBottom: 6, lineHeight: 18 },
+  cardTotal: { fontSize: 15, fontWeight: '900', color: c.accent },
+
+  flowGuide: {
+    flexDirection: 'row', alignItems: 'center',
+    marginHorizontal: 16, marginBottom: 12,
+    backgroundColor: c.surface, borderRadius: 12,
+    paddingVertical: 10, paddingHorizontal: 8,
+    borderWidth: 1, borderColor: c.surfaceBorder,
+  },
+  flowSeg: { flex: 1, flexDirection: 'row', alignItems: 'center' },
+  flowLabel: { fontSize: 10, fontWeight: '700', color: c.textMuted },
+  flowArrow: { marginHorizontal: 2 },
+  flowArrowText: { fontSize: 10, color: c.textMuted },
+}));

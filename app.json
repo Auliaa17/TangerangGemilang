@@ -1,19 +1,19 @@
 {
   "expo": {
-    "name": "Tangerang Gemilang",
-    "slug": "tangerang-gemilang",
+    "name": "Toko Buku Aul",
+    "slug": "toko-buku-aul",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tangeranggemilang",
+    "scheme": "tokobukuaul",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "id.tangeranggemilang.voli"
+      "bundleIdentifier": "id.tokobukuaul.app"
     },
     "android": {
-      "package": "id.tangeranggemilang.voli",
+      "package": "id.tokobukuaul.app",
       "versionCode": 1,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -38,9 +38,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#0f3460",
+          "backgroundColor": "#3E2723",
           "dark": {
-            "backgroundColor": "#0f3460"
+        "backgroundColor": "#3E2723"
           }
         }
       ]
@@ -50,7 +50,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "tangerang-gemilang-voli"
+        "projectId": "toko-buku-aul"
       }
     }
   }

@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { C } from '../../../constants/theme';
+import { ActivityIndicator, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import WebContainer from '../../../components/WebContainer';
+import { useColors, useTheme } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
 import { logout } from '../../../services/auth';
 import { useProfile } from './_layout';
 
@@ -10,11 +12,14 @@ const MENU_GROUPS = [
     { icon: '✏️', label: 'Edit Profil',      route: '/(tabs)/(profile)/editprofil',   desc: 'Ubah nama dan telepon' },
     { icon: '🔒', label: 'Ganti Password',   route: '/(tabs)/(profile)/gantipassword', desc: 'Perbarui keamanan akun' },
   ]},
-  { title: 'Pendaftaran', items: [
-    { icon: '📊', label: 'Status Pendaftaran', route: '/(tabs)/(profile)/status', desc: 'Pantau status pendaftaran Anda' },
+  { title: 'Belanja', items: [
+    { icon: '📦', label: 'Pesanan Saya', route: '/(tabs)/(jadwal)', desc: 'Lihat status pesanan' },
+    { icon: '❤️', label: 'Wishlist', route: '/(tabs)/(home)/wishlist', desc: 'Buku yang kamu sukai' },
   ]},
   { title: 'Lainnya', items: [
     { icon: 'ℹ️', label: 'Tentang Aplikasi', route: '/(tabs)/(profile)/tentangaplikasi', desc: 'Versi & info aplikasi' },
+    { icon: '📜', label: 'Syarat & Ketentuan', route: '/(tabs)/(profile)/syaratketentuan', desc: 'Ketentuan penggunaan aplikasi' },
+    { icon: '🔐', label: 'Kebijakan Privasi', route: '/(tabs)/(profile)/kebijakanprivasi', desc: 'Perlindungan data pribadi' },
   ]},
 ];
 
@@ -23,6 +28,8 @@ const ADMIN_MENU = [
 ];
 
 export default function ProfileScreen() {
+  const c = useColors();
+  const { isDark, toggleTheme } = useTheme();
   const { user, loading } = useProfile();
 
   const handleLogout = async () => {
@@ -30,25 +37,28 @@ export default function ProfileScreen() {
     router.replace('/login');
   };
 
-  if (loading) return <View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View>;
+  if (loading) return <View style={s.center}><ActivityIndicator color={c.accent} size="large" /></View>;
 
   const isAdmin = user?.role === 'admin';
 
   return (
+    <View style={s.wrapper}>
+    <WebContainer>
     <ScrollView style={s.container} showsVerticalScrollIndicator={false}>
       {/* Hero */}
       <View style={s.hero}>
-        <View style={s.avatarWrap}><Text style={s.avatarEmoji}>👤</Text></View>
-        <Text style={s.heroName}>{user?.name ?? 'Pengguna'}</Text>
+        <View style={s.heroGlow} />
+        <View style={s.avatarWrap}><Text style={s.avatarEmoji}>📚</Text></View>
+        <Text style={s.heroName}>{user?.name ?? 'Pembaca'}</Text>
         <Text style={s.heroEmail}>{user?.email ?? ''}</Text>
         <View style={s.heroBadge}>
-          <Text style={s.heroBadgeText}>{isAdmin ? '🛡️  Admin' : '🏐  Atlet'}</Text>
+          <Text style={s.heroBadgeText}>{isAdmin ? '🛡️  Admin' : '📖  Pembaca'}</Text>
         </View>
       </View>
 
       {/* Stats */}
       <View style={s.statsCard}>
-        {[{ icon: '📝', val: '-', label: 'Pendaftaran' }, { icon: '🏐', val: '5', label: 'Kategori' }, { icon: '🏆', val: '10+', label: 'Prestasi' }].map((item, i) => (
+        {[{ icon: '📦', val: '4', label: 'Pesanan' }, { icon: '❤️', val: '3', label: 'Wishlist' }, { icon: '⭐', val: '4.8', label: 'Rating' }].map((item, i) => (
           <View key={item.label} style={s.statItem}>
             <Text style={s.statIcon}>{item.icon}</Text>
             <Text style={s.statVal}>{item.val}</Text>
@@ -111,49 +121,74 @@ export default function ProfileScreen() {
         </View>
       ))}
 
+      {/* Toggle Tema */}
+      <View style={s.menuGroup}>
+        <Text style={s.groupTitle}>TAMPILAN</Text>
+        <View style={s.groupCard}>
+          <TouchableOpacity style={s.menuItem} onPress={toggleTheme} activeOpacity={0.7}>
+            <View style={s.menuIconWrap}>
+              <Text style={s.menuIcon}>{isDark ? '☀️' : '🌙'}</Text>
+            </View>
+            <View style={s.menuTextWrap}>
+              <Text style={s.menuLabel}>{isDark ? 'Mode Terang' : 'Mode Gelap'}</Text>
+              <Text style={s.menuDesc}>Sesuaikan tampilan aplikasi</Text>
+            </View>
+            <View style={[s.toggleDot, { backgroundColor: isDark ? c.textMuted : c.accent }]}>
+              <View style={[s.toggleCircle, { alignSelf: isDark ? 'flex-start' : 'flex-end' }]} />
+            </View>
+          </TouchableOpacity>
+        </View>
+      </View>
+
       {/* Logout */}
       <TouchableOpacity style={s.logoutBtn} onPress={handleLogout} activeOpacity={0.8}>
         <Text style={s.logoutIcon}>🚪</Text>
         <Text style={s.logoutText}>Keluar dari Akun</Text>
       </TouchableOpacity>
-      <Text style={s.version}>Tangerang Gemilang v1.0.0</Text>
+      <Text style={s.version}>Toko Buku Aul v1.0.0</Text>
       <View style={{ height: 32 }} />
     </ScrollView>
+    </WebContainer>
+    </View>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.black },
+const s = useStyles((c) => ({
+  wrapper: { flex: 1, backgroundColor: c.black },
+  container: { flex: 1 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  hero: { backgroundColor: C.purpleLight, alignItems: 'center', paddingTop: 56, paddingBottom: 32, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
-  avatarWrap: { width: 90, height: 90, borderRadius: 45, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 12, borderWidth: 3, borderColor: C.accent },
+  hero: { backgroundColor: c.purpleLight, alignItems: 'center', paddingTop: 56, paddingBottom: 32, borderBottomLeftRadius: 32, borderBottomRightRadius: 32, position: 'relative', overflow: 'hidden' },
+  heroGlow: { position: 'absolute', top: -60, right: -40, width: 180, height: 180, borderRadius: 90, backgroundColor: c.accent, opacity: 0.08 },
+  avatarWrap: { width: 90, height: 90, borderRadius: 45, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 12, borderWidth: 3, borderColor: c.accent },
   avatarEmoji: { fontSize: 44 },
-  heroName: { fontSize: 20, fontWeight: '800', color: '#fff', marginBottom: 4 },
+  heroName: { fontSize: 20, fontWeight: '800', color: c.textPrimary, marginBottom: 4 },
   heroEmail: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 12 },
-  heroBadge: { backgroundColor: C.accent, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 6 },
-  heroBadgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
-  statsCard: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', backgroundColor: '#111c2d', marginHorizontal: 16, marginTop: -18, borderRadius: 20, paddingVertical: 18, borderWidth: 1, borderColor: '#1e2d42', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: 5, marginBottom: 24 },
+  heroBadge: { backgroundColor: c.accent, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 6 },
+  heroBadgeText: { color: c.white, fontSize: 12, fontWeight: '800' },
+  statsCard: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', backgroundColor: c.surface, marginHorizontal: 16, marginTop: -18, borderRadius: 20, paddingVertical: 18, borderWidth: 1, borderColor: c.surfaceBorder, shadowColor: c.black, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: 5, marginBottom: 24, boxShadow: '0 4px 8px rgba(0,0,0,0.3)' },
   statItem: { alignItems: 'center', flex: 1 },
   statIcon: { fontSize: 22, marginBottom: 4 },
-  statVal: { fontSize: 18, fontWeight: '900', color: C.accentLight },
-  statLabel: { fontSize: 11, color: '#5a7a9a', fontWeight: '600', marginTop: 2 },
-  statDivider: { position: 'absolute', right: 0, width: 1, height: 40, backgroundColor: '#1e2d42' },
+  statVal: { fontSize: 18, fontWeight: '900', color: c.accentLight },
+  statLabel: { fontSize: 11, color: c.textMuted, fontWeight: '600', marginTop: 2 },
+  statDivider: { position: 'absolute', right: 0, width: 1, height: 40, backgroundColor: c.surfaceBorder },
   menuGroup: { paddingHorizontal: 16, marginBottom: 16 },
   adminLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
-  adminDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: C.accent },
-  groupTitle: { fontSize: 11, fontWeight: '800', color: '#5a7a9a', textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 8 },
-  groupCard: { backgroundColor: '#111c2d', borderRadius: 18, borderWidth: 1, borderColor: '#1e2d42', overflow: 'hidden' },
-  menuItem: { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 12 },
-  menuItemBorder: { borderBottomWidth: 1, borderBottomColor: '#1e2d42' },
-  menuIconWrap: { width: 42, height: 42, borderRadius: 21, backgroundColor: '#0d1829', alignItems: 'center', justifyContent: 'center' },
-  menuIconAdmin: { backgroundColor: 'rgba(30,144,255,0.15)' },
+  adminDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.accent },
+  groupTitle: { fontSize: 11, fontWeight: '800', color: c.textMuted, textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: 8 },
+  groupCard: { backgroundColor: c.surface, borderRadius: 18, borderWidth: 1, borderColor: c.surfaceBorder, overflow: 'hidden' },
+  menuItem: { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 12, ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}) },
+  menuItemBorder: { borderBottomWidth: 1, borderBottomColor: c.surfaceBorder },
+  menuIconWrap: { width: 42, height: 42, borderRadius: 21, backgroundColor: c.purpleDark, alignItems: 'center', justifyContent: 'center' },
+  menuIconAdmin: { backgroundColor: 'rgba(233,30,99,0.15)' },
   menuIcon: { fontSize: 20 },
   menuTextWrap: { flex: 1 },
-  menuLabel: { fontSize: 14, fontWeight: '700', color: '#fff', marginBottom: 2 },
-  menuDesc: { fontSize: 11, color: '#5a7a9a' },
-  menuArrow: { fontSize: 22, color: '#2a3f5f' },
-  logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginHorizontal: 16, marginBottom: 12, borderWidth: 1.5, borderColor: '#3a1f1f', borderRadius: 16, padding: 14, backgroundColor: '#1a0e0e' },
+  menuLabel: { fontSize: 14, fontWeight: '700', color: c.textPrimary, marginBottom: 2 },
+  menuDesc: { fontSize: 11, color: c.textMuted },
+  menuArrow: { fontSize: 22, color: c.textMuted },
+  logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginHorizontal: 16, marginBottom: 12, borderWidth: 1.5, borderColor: c.redBg, borderRadius: 16, padding: 14, backgroundColor: c.surface, ...(Platform.OS === 'web' ? ({ cursor: 'pointer' } as any) : {}) },
   logoutIcon: { fontSize: 18 },
-  logoutText: { color: C.red, fontWeight: '700', fontSize: 15 },
-  version: { textAlign: 'center', fontSize: 11, color: '#2a3f5f', marginBottom: 4 },
-});
+  logoutText: { color: c.red, fontWeight: '700', fontSize: 15 },
+  version: { textAlign: 'center', fontSize: 11, color: c.textMuted, marginBottom: 4 },
+  toggleDot: { width: 44, height: 24, borderRadius: 12, padding: 2, justifyContent: 'center' },
+  toggleCircle: { width: 20, height: 20, borderRadius: 10, backgroundColor: c.white },
+}));

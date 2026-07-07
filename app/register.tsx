@@ -10,10 +10,13 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { C } from '../constants/theme';
+import Logo from '../components/Logo';
+import { useColors, type ThemeColors } from '../contexts/ThemeContext';
+import { useStyles } from '../utils/useStyles';
 import { register } from '../services/auth';
 
 export default function RegisterScreen() {
+  const c = useColors();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -36,20 +39,20 @@ export default function RegisterScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView style={s.container} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <View style={s.hero}>
-          <View style={s.logoWrap}><Text style={s.logoEmoji}>🏐</Text></View>
+          <Logo size={80} />
           <Text style={s.heroTitle}>Daftar Akun</Text>
-          <Text style={s.heroSub}>Tangerang Gemilang Volleyball</Text>
+          <Text style={s.heroSub}>Toko Buku Aul</Text>
         </View>
 
         <View style={s.form}>
           <Text style={s.formTitle}>Buat Akun Baru</Text>
-          <Text style={s.formSub}>Isi data untuk membuat akun, lalu lengkapi formulir pendaftaran atlet</Text>
+          <Text style={s.formSub}>Isi data untuk membuat akun dan mulai berbelanja buku</Text>
 
           {[
-            { label: 'Nama Lengkap *', value: name, set: setName, ph: 'Nama lengkap Anda', type: 'default' as const },
-            { label: 'Email *', value: email, set: setEmail, ph: 'contoh@email.com', type: 'email-address' as const },
-            { label: 'Nomor HP', value: phone, set: setPhone, ph: '08xxxxxxxxxx', type: 'phone-pad' as const },
-            { label: 'Password *', value: password, set: setPassword, ph: 'Min. 6 karakter', type: 'default' as const, secure: true },
+            { label: 'Nama Lengkap *', value: name, set: setName, ph: 'Nama lengkap Anda', type: 'default' as const, ac: 'name' },
+            { label: 'Email *', value: email, set: setEmail, ph: 'contoh@email.com', type: 'email-address' as const, ac: 'email' },
+            { label: 'Nomor HP', value: phone, set: setPhone, ph: 'Contoh: 0812-3456-7890', type: 'phone-pad' as const, ac: 'tel' },
+            { label: 'Password *', value: password, set: setPassword, ph: 'Min. 6 karakter', type: 'default' as const, secure: true, ac: 'new-password' },
           ].map((f) => (
             <View key={f.label}>
               <Text style={s.label}>{f.label}</Text>
@@ -58,10 +61,11 @@ export default function RegisterScreen() {
                 value={f.value}
                 onChangeText={f.set}
                 placeholder={f.ph}
-                placeholderTextColor="#7a9ab8"
+                placeholderTextColor={c.textSecondary}
                 keyboardType={f.type}
                 secureTextEntry={f.secure}
                 autoCapitalize="none"
+                autoComplete={f.ac as any}
               />
             </View>
           ))}
@@ -88,49 +92,43 @@ export default function RegisterScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.navy },
+const s = useStyles((c) => ({
+  container: { flex: 1, backgroundColor: c.navy },
   content: { flexGrow: 1 },
   hero: {
     alignItems: 'center', paddingTop: 56, paddingBottom: 28,
-    backgroundColor: C.navy,
+    backgroundColor: c.navy,
   },
-  logoWrap: {
-    width: 80, height: 80, borderRadius: 40,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    alignItems: 'center', justifyContent: 'center',
-    marginBottom: 12, borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.22)',
-  },
-  logoEmoji: { fontSize: 38 },
-  heroTitle: { fontSize: 24, fontWeight: '900', color: '#fff' },
+
+  heroTitle: { fontSize: 24, fontWeight: '900', color: c.textPrimary },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginTop: 3 },
   form: {
-    backgroundColor: C.black,
+    backgroundColor: c.black,
     borderTopLeftRadius: 32, borderTopRightRadius: 32,
     padding: 28, flex: 1,
   },
-  formTitle: { fontSize: 20, fontWeight: '800', color: '#fff', marginBottom: 6 },
-  formSub: { fontSize: 13, color: '#7a9ab8', marginBottom: 22, lineHeight: 19 },
-  label: { fontSize: 13, fontWeight: '700', color: '#9ab4cc', marginBottom: 6 },
+  formTitle: { fontSize: 20, fontWeight: '800', color: c.textPrimary, marginBottom: 6 },
+  formSub: { fontSize: 13, color: c.textSecondary, marginBottom: 22, lineHeight: 19 },
+  label: { fontSize: 13, fontWeight: '700', color: c.textSecondary, marginBottom: 6 },
   input: {
-    backgroundColor: '#1a2744', borderRadius: 14, padding: 14,
-    fontSize: 14, color: '#fff', marginBottom: 16,
-    borderWidth: 1.5, borderColor: '#2a3f5f',
+    backgroundColor: c.navyLight, borderRadius: 14, padding: 14,
+    fontSize: 14, color: c.textPrimary, marginBottom: 16,
+    borderWidth: 1.5, borderColor: c.textMuted,
   },
   errorBox: {
-    backgroundColor: C.redBg, borderRadius: 10, padding: 12,
-    marginBottom: 14, borderWidth: 1, borderColor: '#fecaca',
+    backgroundColor: c.redBg, borderRadius: 10, padding: 12,
+    marginBottom: 14, borderWidth: 1, borderColor: c.redBg,
   },
-  errorText: { color: C.red, fontSize: 13, fontWeight: '600' },
+  errorText: { color: c.red, fontSize: 13, fontWeight: '600' },
   btn: {
-    backgroundColor: C.accent, padding: 16, borderRadius: 16,
+    backgroundColor: c.accent, padding: 16, borderRadius: 16,
     alignItems: 'center', marginBottom: 12,
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 4 },
+    shadowColor: c.accent, shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35, shadowRadius: 8, elevation: 5,
+    boxShadow: '0 4px 8px rgba(0,0,0,0.35)',
   },
   btnDisabled: { opacity: 0.6 },
-  btnText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  btnText: { color: c.white, fontWeight: '800', fontSize: 16 },
   backBtn: { alignItems: 'center', paddingVertical: 10 },
-  backBtnText: { color: C.accentLight, fontWeight: '700', fontSize: 14 },
-});
+  backBtnText: { color: c.accentLight, fontWeight: '700', fontSize: 14 },
+}));

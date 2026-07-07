@@ -52,13 +52,6 @@ export async function submitRegistration(
   return post('/registrations', payload);
 }
 
-export async function getMyRegistrationsByPhone(
-  phone: string,
-): Promise<{ registrations: Registration[] }> {
+export async function getMyRegistrations(phone: string): Promise<{ registrations: Registration[] }> {
   return get(`/registrations/mine?phone=${encodeURIComponent(phone)}`);
-}
-
-// Tetap export ini agar file lain tidak error
-export async function getMyRegistrations(): Promise<{ registrations: Registration[] }> {
-  return { registrations: [] };
 }

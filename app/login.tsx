@@ -10,10 +10,13 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { C } from '../constants/theme';
+import Logo from '../components/Logo';
+import { useColors, type ThemeColors } from '../contexts/ThemeContext';
+import { useStyles } from '../utils/useStyles';
 import { login } from '../services/auth';
 
 export default function LoginScreen() {
+  const c = useColors();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -35,13 +38,11 @@ export default function LoginScreen() {
       <ScrollView style={s.container} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         {/* Hero */}
         <View style={s.hero}>
-          <View style={s.logoWrap}>
-            <Text style={s.logoEmoji}>🏐</Text>
-          </View>
-          <Text style={s.heroTitle}>Tangerang Gemilang</Text>
-          <Text style={s.heroSub}>Sekolah Bola Voli</Text>
+          <Logo size={90} />
+          <Text style={s.heroTitle}>Toko Buku Aul</Text>
+          <Text style={s.heroSub}>Toko Buku Online</Text>
           <View style={s.heroDivider} />
-          <Text style={s.heroTagline}>Cetak Atlet Berprestasi Bersama Kami</Text>
+          <Text style={s.heroTagline}>Temukan Buku Favoritmu di Sini</Text>
         </View>
 
         {/* Form */}
@@ -54,7 +55,7 @@ export default function LoginScreen() {
             value={email}
             onChangeText={setEmail}
             placeholder="Masukkan email Anda"
-            placeholderTextColor="#7a9ab8"
+            placeholderTextColor={c.textSecondary}
             keyboardType="email-address"
             autoCapitalize="none"
           />
@@ -65,7 +66,7 @@ export default function LoginScreen() {
             value={password}
             onChangeText={setPassword}
             placeholder="Masukkan password"
-            placeholderTextColor="#7a9ab8"
+            placeholderTextColor={c.textSecondary}
             secureTextEntry
           />
 
@@ -92,81 +93,64 @@ export default function LoginScreen() {
             <Text style={s.btnOutlineText}>Daftar Akun Baru</Text>
           </TouchableOpacity>
 
-          <View style={s.demoBox}>
-            <Text style={s.demoTitle}>🔑  Akun Demo</Text>
-            <Text style={s.demoText}>Admin: admin@voligemilang.id / admin123</Text>
-            <Text style={s.demoText}>User: sandra@gmail.com / user123</Text>
-          </View>
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.purpleLight },
+const s = useStyles((c) => ({
+  container: { flex: 1, backgroundColor: c.purpleLight },
   content: { flexGrow: 1 },
 
   hero: {
     alignItems: 'center', paddingTop: 64, paddingBottom: 36, paddingHorizontal: 24,
-    backgroundColor: C.purpleLight,
+    backgroundColor: c.purpleLight,
   },
-  logoWrap: {
-    width: 90, height: 90, borderRadius: 45,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    alignItems: 'center', justifyContent: 'center',
-    marginBottom: 16, borderWidth: 2,
-    borderColor: 'rgba(255,255,255,0.25)',
-  },
-  logoEmoji: { fontSize: 44 },
-  heroTitle: { fontSize: 26, fontWeight: '900', color: '#fff', letterSpacing: 0.5 },
+
+  heroTitle: { fontSize: 26, fontWeight: '900', color: c.textPrimary, letterSpacing: 0.5 },
   heroSub: { fontSize: 14, color: 'rgba(255,255,255,0.7)', marginTop: 4, marginBottom: 14 },
-  heroDivider: { width: 40, height: 3, backgroundColor: C.accent, borderRadius: 2, marginBottom: 12 },
+  heroDivider: { width: 40, height: 3, backgroundColor: c.accent, borderRadius: 2, marginBottom: 12 },
   heroTagline: { fontSize: 13, color: 'rgba(255,255,255,0.6)', textAlign: 'center' },
 
   form: {
-    backgroundColor: C.black,
+    backgroundColor: c.black,
     borderTopLeftRadius: 32, borderTopRightRadius: 32,
     padding: 28, flex: 1,
   },
-  formTitle: { fontSize: 22, fontWeight: '800', color: '#fff', marginBottom: 24, textAlign: 'center' },
+  formTitle: { fontSize: 22, fontWeight: '800', color: c.textPrimary, marginBottom: 24, textAlign: 'center' },
 
-  label: { fontSize: 13, fontWeight: '700', color: '#9ab4cc', marginBottom: 6 },
+  label: { fontSize: 13, fontWeight: '700', color: c.textSecondary, marginBottom: 6 },
   input: {
-    backgroundColor: '#1a2744', borderRadius: 14, padding: 14,
-    fontSize: 14, color: '#fff', marginBottom: 16,
-    borderWidth: 1.5, borderColor: '#2a3f5f',
+    backgroundColor: c.navyLight, borderRadius: 14, padding: 14,
+    fontSize: 14, color: c.textPrimary, marginBottom: 16,
+    borderWidth: 1.5, borderColor: c.textMuted,
   },
 
   errorBox: {
-    backgroundColor: C.redBg, borderRadius: 10, padding: 12,
-    marginBottom: 14, borderWidth: 1, borderColor: '#fecaca',
+    backgroundColor: c.redBg, borderRadius: 10, padding: 12,
+    marginBottom: 14, borderWidth: 1, borderColor: c.redBg,
   },
-  errorText: { color: C.red, fontSize: 13, fontWeight: '600' },
+  errorText: { color: c.red, fontSize: 13, fontWeight: '600' },
 
   btn: {
-    backgroundColor: C.accent, padding: 16, borderRadius: 16,
+    backgroundColor: c.accent, padding: 16, borderRadius: 16,
     alignItems: 'center', marginBottom: 14,
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 4 },
+    shadowColor: c.accent, shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4, shadowRadius: 8, elevation: 5,
+    boxShadow: '0 4px 8px rgba(0,0,0,0.4)',
   },
   btnDisabled: { opacity: 0.6 },
-  btnText: { color: '#fff', fontWeight: '800', fontSize: 16 },
+  btnText: { color: c.white, fontWeight: '800', fontSize: 16 },
 
   dividerRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 14, gap: 10 },
-  dividerLine: { flex: 1, height: 1, backgroundColor: '#2a3f5f' },
-  dividerText: { color: '#5a7a9a', fontSize: 13 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: c.textMuted },
+  dividerText: { color: c.textMuted, fontSize: 13 },
 
   btnOutline: {
-    borderWidth: 2, borderColor: C.accent, padding: 14,
+    borderWidth: 2, borderColor: c.accent, padding: 14,
     borderRadius: 16, alignItems: 'center', marginBottom: 20,
   },
-  btnOutlineText: { color: C.accent, fontWeight: '700', fontSize: 15 },
+  btnOutlineText: { color: c.accent, fontWeight: '700', fontSize: 15 },
 
-  demoBox: {
-    backgroundColor: '#1a2744', borderRadius: 12, padding: 14,
-    borderWidth: 1, borderColor: '#2a3f5f',
-  },
-  demoTitle: { fontSize: 13, fontWeight: '700', color: C.accentLight, marginBottom: 4 },
-  demoText: { fontSize: 12, color: '#7a9ab8', marginBottom: 2 },
-});
+}));

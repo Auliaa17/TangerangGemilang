@@ -13,7 +13,8 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import { C } from '../../../constants/theme';
+import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
 import { getQnA, type QnAItem } from '../../../services/qna';
 
 const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
@@ -36,6 +37,7 @@ function fmtDate(iso: string) {
 }
 
 export default function AdminQnAScreen() {
+  const c = useColors();
   const [items, setItems] = useState<QnAItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -110,7 +112,7 @@ export default function AdminQnAScreen() {
       </View>
 
       {loading ? (
-        <View style={s.center}><ActivityIndicator color={C.accent} size="large" /></View>
+        <View style={s.center}><ActivityIndicator color={c.accent} size="large" /></View>
       ) : error ? (
         <View style={s.center}>
           <Text style={s.errorText}>{error}</Text>
@@ -128,7 +130,7 @@ export default function AdminQnAScreen() {
         <ScrollView
           style={s.list} contentContainerStyle={s.listContent}
           showsVerticalScrollIndicator={false}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[C.accent]} tintColor={C.accent} />}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[c.accent]} tintColor={c.accent} />}
         >
           {/* Belum dijawab */}
           {unanswered.length > 0 && (
@@ -200,7 +202,7 @@ export default function AdminQnAScreen() {
               </View>
 
               <View style={s.modalQuestion}>
-                <Text style={s.modalQLabel}>Pertanyaan dari <Text style={{ color: C.accentLight }}>{selected?.name}</Text>:</Text>
+                <Text style={s.modalQLabel}>Pertanyaan dari <Text style={{ color: c.accentLight }}>{selected?.name}</Text>:</Text>
                 <Text style={s.modalQText}>{selected?.question}</Text>
               </View>
 
@@ -210,7 +212,7 @@ export default function AdminQnAScreen() {
                 value={answerText}
                 onChangeText={setAnswerText}
                 placeholder="Tulis jawaban di sini..."
-                placeholderTextColor="#3a5a7a"
+                placeholderTextColor={c.textMuted}
                 multiline
                 numberOfLines={5}
                 textAlignVertical="top"
@@ -230,7 +232,7 @@ export default function AdminQnAScreen() {
                   onPress={handleSend} disabled={sending} activeOpacity={0.85}
                 >
                   {sending
-                    ? <ActivityIndicator color="#fff" size="small" />
+                    ? <ActivityIndicator color={c.white} size="small" />
                     : <Text style={s.submitBtnText}>Kirim Jawaban</Text>
                   }
                 </TouchableOpacity>
@@ -243,9 +245,9 @@ export default function AdminQnAScreen() {
   );
 }
 
-const s = StyleSheet.create({
+const s = useStyles((c) => ({
   hero: {
-    backgroundColor: C.purpleLight,
+    backgroundColor: c.purpleLight,
     paddingTop: 52, paddingBottom: 20, paddingHorizontal: 20,
     borderBottomLeftRadius: 24, borderBottomRightRadius: 24,
   },
@@ -253,26 +255,26 @@ const s = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.1)', alignSelf: 'flex-start',
     borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, marginBottom: 12,
   },
-  backText: { color: '#fff', fontWeight: '700', fontSize: 13 },
-  heroTitle: { fontSize: 22, fontWeight: '900', color: '#fff', marginBottom: 3 },
+  backText: { color: c.textPrimary, fontWeight: '700', fontSize: 13 },
+  heroTitle: { fontSize: 22, fontWeight: '900', color: c.textPrimary, marginBottom: 3 },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 12 },
   heroBadges: { flexDirection: 'row', gap: 8 },
   badge: { backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
   badgeGreen: { backgroundColor: 'rgba(74,222,128,0.15)' },
-  badgeText: { color: '#fff', fontSize: 12, fontWeight: '700' },
+  badgeText: { color: c.textPrimary, fontSize: 12, fontWeight: '700' },
 
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 28 },
-  errorText: { color: C.red, fontSize: 14, fontWeight: '600', textAlign: 'center', marginBottom: 16 },
-  retryBtn: { backgroundColor: C.accent, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 14 },
-  retryText: { color: '#fff', fontWeight: '700' },
-  emptyTitle: { fontSize: 17, fontWeight: '800', color: '#fff', marginBottom: 6 },
-  emptyText: { color: '#7a9ab8', fontSize: 13, textAlign: 'center' },
+  errorText: { color: c.red, fontSize: 14, fontWeight: '600', textAlign: 'center', marginBottom: 16 },
+  retryBtn: { backgroundColor: c.accent, paddingHorizontal: 24, paddingVertical: 12, borderRadius: 14 },
+  retryText: { color: c.white, fontWeight: '700' },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: c.textPrimary, marginBottom: 6 },
+  emptyText: { color: c.textSecondary, fontSize: 13, textAlign: 'center' },
 
   list: { flex: 1 },
   listContent: { padding: 16 },
 
   groupLabel: {
-    fontSize: 11, fontWeight: '800', color: '#5a7a9a',
+    fontSize: 11, fontWeight: '800', color: c.textMuted,
     textTransform: 'uppercase', letterSpacing: 1,
     marginBottom: 10,
   },
@@ -281,39 +283,39 @@ const s = StyleSheet.create({
     borderRadius: 16, padding: 14, marginBottom: 10,
     borderWidth: 1,
   },
-  cardUnanswered: { backgroundColor: '#111c2d', borderColor: '#f59e0b' },
-  cardAnswered: { backgroundColor: '#111c2d', borderColor: '#1e2d42' },
+  cardUnanswered: { backgroundColor: c.surface, borderColor: c.orange },
+  cardAnswered: { backgroundColor: c.surface, borderColor: c.surfaceBorder },
 
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },
   avatar: {
     width: 36, height: 36, borderRadius: 18,
-    backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center',
+    backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center',
   },
-  avatarAnswered: { backgroundColor: '#16a34a' },
-  avatarText: { color: '#fff', fontSize: 14, fontWeight: '800' },
-  name: { fontSize: 13, fontWeight: '700', color: '#e8f0fe' },
-  date: { fontSize: 11, color: '#3a5a7a', marginTop: 1 },
-  statusDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#f59e0b' },
+  avatarAnswered: { backgroundColor: c.green },
+  avatarText: { color: c.white, fontSize: 14, fontWeight: '800' },
+  name: { fontSize: 13, fontWeight: '700', color: c.textPrimary },
+  date: { fontSize: 11, color: c.textMuted, marginTop: 1 },
+  statusDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: c.orange },
 
-  questionText: { fontSize: 13, color: '#cdd9e5', lineHeight: 19, marginBottom: 12 },
+  questionText: { fontSize: 13, color: c.textSecondary, lineHeight: 19, marginBottom: 12 },
 
   answerBtn: {
-    backgroundColor: C.accent, paddingVertical: 10, borderRadius: 12, alignItems: 'center',
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 4, elevation: 3,
+    backgroundColor: c.accent, paddingVertical: 10, borderRadius: 12, alignItems: 'center',
+    shadowColor: c.accent, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 4, elevation: 3, boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
   },
-  answerBtnText: { color: '#fff', fontWeight: '800', fontSize: 13 },
+  answerBtnText: { color: c.white, fontWeight: '800', fontSize: 13 },
 
   answerPreview: {
-    backgroundColor: '#0d2040', borderRadius: 10, padding: 10,
-    marginBottom: 10, borderWidth: 1, borderColor: '#1e3a6a',
+    backgroundColor: c.purpleDark, borderRadius: 10, padding: 10,
+    marginBottom: 10, borderWidth: 1, borderColor: c.navyLight,
   },
-  answerPreviewLabel: { fontSize: 10, color: '#5a7a9a', fontWeight: '700', marginBottom: 4, textTransform: 'uppercase' },
-  answerPreviewText: { fontSize: 12, color: '#adc8e8', lineHeight: 18 },
+  answerPreviewLabel: { fontSize: 10, color: c.textMuted, fontWeight: '700', marginBottom: 4, textTransform: 'uppercase' },
+  answerPreviewText: { fontSize: 12, color: c.textSecondary, lineHeight: 18 },
 
   editBtn: {
-    borderWidth: 1.5, borderColor: C.accent, paddingVertical: 9, borderRadius: 12, alignItems: 'center',
+    borderWidth: 1.5, borderColor: c.accent, paddingVertical: 9, borderRadius: 12, alignItems: 'center',
   },
-  editBtnText: { color: C.accentLight, fontWeight: '700', fontSize: 13 },
+  editBtnText: { color: c.accentLight, fontWeight: '700', fontSize: 13 },
 
   // Modal
   modalOverlay: {
@@ -322,47 +324,48 @@ const s = StyleSheet.create({
   },
   modalWrap: { justifyContent: 'flex-end' },
   modal: {
-    backgroundColor: '#111c2d',
+    backgroundColor: c.surface,
     borderTopLeftRadius: 24, borderTopRightRadius: 24,
     padding: 20, paddingBottom: 32,
-    borderWidth: 1, borderColor: '#1e2d42',
+    borderWidth: 1, borderColor: c.surfaceBorder,
   },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
-  modalTitle: { fontSize: 17, fontWeight: '900', color: '#fff' },
-  modalClose: { fontSize: 18, color: '#5a7a9a', padding: 4 },
+  modalTitle: { fontSize: 17, fontWeight: '900', color: c.textPrimary },
+  modalClose: { fontSize: 18, color: c.textMuted, padding: 4 },
 
   modalQuestion: {
-    backgroundColor: '#0d1829', borderRadius: 12, padding: 12,
-    marginBottom: 16, borderWidth: 1, borderColor: '#1e3050',
+    backgroundColor: c.purpleDark, borderRadius: 12, padding: 12,
+    marginBottom: 16, borderWidth: 1, borderColor: c.surfaceBorder,
   },
-  modalQLabel: { fontSize: 11, color: '#5a7a9a', fontWeight: '600', marginBottom: 5 },
-  modalQText: { fontSize: 13, color: '#cdd9e5', lineHeight: 19 },
+  modalQLabel: { fontSize: 11, color: c.textMuted, fontWeight: '600', marginBottom: 5 },
+  modalQText: { fontSize: 13, color: c.textSecondary, lineHeight: 19 },
 
-  modalInputLabel: { fontSize: 12, fontWeight: '700', color: '#9ab4cc', marginBottom: 7 },
+  modalInputLabel: { fontSize: 12, fontWeight: '700', color: c.textSecondary, marginBottom: 7 },
   modalInput: {
-    backgroundColor: '#0d1829', borderRadius: 12, padding: 12,
-    fontSize: 13, color: '#fff', marginBottom: 12,
-    borderWidth: 1.5, borderColor: '#1e3050',
+    backgroundColor: c.purpleDark, borderRadius: 12, padding: 12,
+    fontSize: 13, color: c.textPrimary, marginBottom: 12,
+    borderWidth: 1.5, borderColor: c.surfaceBorder,
     minHeight: 110,
   },
   errBox: {
-    backgroundColor: '#1a0e0e', borderRadius: 10, padding: 10,
-    marginBottom: 10, borderWidth: 1, borderColor: '#5a1a1a',
+    backgroundColor: c.surface, borderRadius: 10, padding: 10,
+    marginBottom: 10, borderWidth: 1, borderColor: c.redBg,
   },
-  errText: { color: '#ff7a7a', fontSize: 12, fontWeight: '600' },
+  errText: { color: c.red, fontSize: 12, fontWeight: '600' },
 
   modalButtons: { flexDirection: 'row', gap: 10 },
   cancelBtn: {
     flex: 1, paddingVertical: 13, borderRadius: 14, alignItems: 'center',
-    backgroundColor: '#0d1829', borderWidth: 1.5, borderColor: '#1e3050',
+    backgroundColor: c.purpleDark, borderWidth: 1.5, borderColor: c.surfaceBorder,
   },
-  cancelBtnText: { color: '#7a9ab8', fontWeight: '700' },
+  cancelBtnText: { color: c.textSecondary, fontWeight: '700' },
   submitBtn: {
-    flex: 1.8, backgroundColor: C.accent, paddingVertical: 13,
+    flex: 1.8, backgroundColor: c.accent, paddingVertical: 13,
     borderRadius: 14, alignItems: 'center',
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 3 },
+    shadowColor: c.accent, shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.4, shadowRadius: 6, elevation: 4,
+    boxShadow: '0 3px 6px rgba(0,0,0,0.4)',
   },
   submitBtnDisabled: { opacity: 0.6 },
-  submitBtnText: { color: '#fff', fontWeight: '900', fontSize: 14 },
-});
+  submitBtnText: { color: c.white, fontWeight: '900', fontSize: 14 },
+}));

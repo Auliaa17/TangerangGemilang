@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { C } from '../../../constants/theme';
+import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
 import { changePassword } from '../../../services/auth';
 
 export default function GantiPasswordScreen() {
+  const c = useColors();
   const [current, setCurrent] = useState('');
   const [newPass, setNewPass] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -45,13 +47,13 @@ export default function GantiPasswordScreen() {
             ].map((f) => (
               <View key={f.label}>
                 <Text style={s.label}>{f.label}</Text>
-                <TextInput style={s.input} value={f.val} onChangeText={f.set} placeholder={f.ph} placeholderTextColor="#4a6a8a" secureTextEntry />
+                <TextInput style={s.input} value={f.val} onChangeText={f.set} placeholder={f.ph} placeholderTextColor={c.textMuted} secureTextEntry />
               </View>
             ))}
           </View>
           {message !== '' && (
             <View style={[s.msgBox, isError ? s.msgError : s.msgSuccess]}>
-              <Text style={[s.msgText, { color: isError ? C.red : C.green }]}>{message}</Text>
+              <Text style={[s.msgText, { color: isError ? c.red : c.green }]}>{message}</Text>
             </View>
           )}
           <TouchableOpacity style={[s.saveBtn, loading && s.saveBtnDisabled]} onPress={handleSave} disabled={loading} activeOpacity={0.85}>
@@ -64,24 +66,24 @@ export default function GantiPasswordScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.black },
-  hero: { backgroundColor: C.navy, alignItems: 'center', paddingTop: 52, paddingBottom: 28, paddingHorizontal: 20, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+const s = useStyles((c) => ({
+  container: { flex: 1, backgroundColor: c.black },
+  hero: { backgroundColor: c.navy, alignItems: 'center', paddingTop: 52, paddingBottom: 28, paddingHorizontal: 20, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   backBtn: { position: 'absolute', top: 52, left: 20, backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  backText: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  heroIcon: { width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 12, marginTop: 20, borderWidth: 2, borderColor: C.accent },
+  backText: { color: c.textPrimary, fontWeight: '700', fontSize: 14 },
+  heroIcon: { width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,255,255,0.1)', alignItems: 'center', justifyContent: 'center', marginBottom: 12, marginTop: 20, borderWidth: 2, borderColor: c.accent },
   heroEmoji: { fontSize: 36 },
-  heroTitle: { fontSize: 22, fontWeight: '900', color: '#fff', marginBottom: 4 },
+  heroTitle: { fontSize: 22, fontWeight: '900', color: c.textPrimary, marginBottom: 4 },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.6)' },
   body: { padding: 16 },
-  card: { backgroundColor: '#111c2d', borderRadius: 20, padding: 18, marginBottom: 14, borderWidth: 1, borderColor: '#1e2d42' },
-  label: { fontSize: 13, fontWeight: '700', color: '#9ab4cc', marginBottom: 7 },
-  input: { backgroundColor: '#0d1829', borderRadius: 12, padding: 13, fontSize: 14, color: '#fff', marginBottom: 16, borderWidth: 1.5, borderColor: '#1e3050' },
+  card: { backgroundColor: c.surface, borderRadius: 20, padding: 18, marginBottom: 14, borderWidth: 1, borderColor: c.surfaceBorder },
+  label: { fontSize: 13, fontWeight: '700', color: c.textSecondary, marginBottom: 7 },
+  input: { backgroundColor: c.purpleDark, borderRadius: 12, padding: 13, fontSize: 14, color: c.textPrimary, marginBottom: 16, borderWidth: 1.5, borderColor: c.surfaceBorder },
   msgBox: { borderRadius: 12, padding: 14, marginBottom: 14, borderWidth: 1 },
-  msgError: { backgroundColor: C.redBg, borderColor: '#fecaca' },
-  msgSuccess: { backgroundColor: C.greenBg, borderColor: '#bbf7d0' },
+  msgError: { backgroundColor: c.redBg, borderColor: c.redBg },
+  msgSuccess: { backgroundColor: c.greenBg, borderColor: c.greenBg },
   msgText: { fontSize: 13, fontWeight: '600' },
-  saveBtn: { backgroundColor: C.accent, paddingVertical: 16, borderRadius: 18, alignItems: 'center', shadowColor: C.accent, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5 },
+  saveBtn: { backgroundColor: c.accent, paddingVertical: 16, borderRadius: 18, alignItems: 'center', shadowColor: c.accent, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5, boxShadow: '0 4px 8px rgba(0,0,0,0.4)' },
   saveBtnDisabled: { opacity: 0.6 },
-  saveBtnText: { color: '#fff', fontWeight: '900', fontSize: 16 },
-});
+  saveBtnText: { color: c.white, fontWeight: '900', fontSize: 16 },
+}));

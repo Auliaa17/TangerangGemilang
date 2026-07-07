@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { C } from '../../../constants/theme';
+import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
 import { useProfile } from './_layout';
 
 function fmtDate(iso?: string | null) {
@@ -11,13 +12,14 @@ function fmtDate(iso?: string | null) {
 }
 
 export default function ProfilScreen() {
+  const c = useColors();
   const { user } = useProfile();
 
   const rows = [
     { icon: '👤', label: 'Nama Lengkap', value: user?.name },
     { icon: '📧', label: 'Email', value: user?.email },
     { icon: '📱', label: 'Nomor Telepon', value: (user as any)?.phone },
-    { icon: '🛡️', label: 'Role', value: user?.role === 'admin' ? 'Administrator' : 'Atlet / User' },
+    { icon: '🛡️', label: 'Role', value: user?.role === 'admin' ? 'Administrator' : 'Pembaca' },
     { icon: '📅', label: 'Terdaftar Sejak', value: fmtDate(user?.created_at) },
   ];
 
@@ -30,7 +32,7 @@ export default function ProfilScreen() {
         <View style={s.avatarWrap}><Text style={s.avatarEmoji}>👤</Text></View>
         <Text style={s.heroName}>{user?.name ?? '—'}</Text>
         <View style={s.heroBadge}>
-          <Text style={s.heroBadgeText}>{user?.role === 'admin' ? '🛡️  Admin' : '🏐  Atlet'}</Text>
+          <Text style={s.heroBadgeText}>{user?.role === 'admin' ? '🛡️  Admin' : '📖  Pembaca'}</Text>
         </View>
       </View>
 
@@ -59,10 +61,10 @@ export default function ProfilScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.black },
+const s = useStyles((c) => ({
+  container: { flex: 1, backgroundColor: c.black },
   hero: {
-    backgroundColor: C.purpleLight, alignItems: 'center',
+    backgroundColor: c.purpleLight, alignItems: 'center',
     paddingTop: 52, paddingBottom: 28, paddingHorizontal: 20,
     borderBottomLeftRadius: 32, borderBottomRightRadius: 32,
   },
@@ -71,43 +73,44 @@ const s = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.1)',
     borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8,
   },
-  backText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+  backText: { color: c.textPrimary, fontWeight: '700', fontSize: 14 },
   avatarWrap: {
     width: 86, height: 86, borderRadius: 43,
     backgroundColor: 'rgba(255,255,255,0.1)',
     alignItems: 'center', justifyContent: 'center',
     marginBottom: 12, marginTop: 20,
-    borderWidth: 3, borderColor: C.accent,
+    borderWidth: 3, borderColor: c.accent,
   },
   avatarEmoji: { fontSize: 42 },
-  heroName: { fontSize: 20, fontWeight: '800', color: '#fff', marginBottom: 10 },
-  heroBadge: { backgroundColor: C.accent, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 5 },
-  heroBadgeText: { color: '#fff', fontSize: 12, fontWeight: '800' },
+  heroName: { fontSize: 20, fontWeight: '800', color: c.textPrimary, marginBottom: 10 },
+  heroBadge: { backgroundColor: c.accent, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 5 },
+  heroBadgeText: { color: c.white, fontSize: 12, fontWeight: '800' },
 
   body: { padding: 16 },
   card: {
-    backgroundColor: '#111c2d', borderRadius: 20,
-    borderWidth: 1, borderColor: '#1e2d42', overflow: 'hidden',
+    backgroundColor: c.surface, borderRadius: 20,
+    borderWidth: 1, borderColor: c.surfaceBorder, overflow: 'hidden',
     marginBottom: 16,
   },
   row: { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 12 },
   rowIconWrap: {
     width: 38, height: 38, borderRadius: 19,
-    backgroundColor: '#0d1829', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: c.purpleDark, alignItems: 'center', justifyContent: 'center',
   },
   rowIcon: { fontSize: 18 },
   rowContent: { flex: 1 },
   rowLabel: {
-    fontSize: 11, color: '#5a7a9a', fontWeight: '600', marginBottom: 3,
+    fontSize: 11, color: c.textMuted, fontWeight: '600', marginBottom: 3,
     textTransform: 'uppercase', letterSpacing: 0.5,
   },
-  rowValue: { fontSize: 14, fontWeight: '700', color: '#fff' },
-  divider: { height: 1, backgroundColor: '#1e2d42', marginLeft: 64 },
+  rowValue: { fontSize: 14, fontWeight: '700', color: c.textPrimary },
+  divider: { height: 1, backgroundColor: c.surfaceBorder, marginLeft: 64 },
 
   editBtn: {
-    backgroundColor: C.accent, padding: 15, borderRadius: 18, alignItems: 'center',
-    shadowColor: C.accent, shadowOffset: { width: 0, height: 4 },
+    backgroundColor: c.accent, padding: 15, borderRadius: 18, alignItems: 'center',
+    shadowColor: c.accent, shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35, shadowRadius: 8, elevation: 5,
+    boxShadow: '0 4px 8px rgba(0,0,0,0.35)',
   },
-  editBtnText: { color: '#fff', fontWeight: '800', fontSize: 15 },
-});
+  editBtnText: { color: c.white, fontWeight: '800', fontSize: 15 },
+}));

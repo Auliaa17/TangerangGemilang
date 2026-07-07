@@ -1,26 +1,29 @@
 import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
-import { C } from '../../constants/theme';
+import { useColors } from '../../contexts/ThemeContext';
+import { Ionicons } from '@expo/vector-icons';
 
-function Icon({ emoji, focused }: { emoji: string; focused: boolean }) {
-  return (
-    <Text style={{ fontSize: focused ? 22 : 19, opacity: focused ? 1 : 0.5 }}>
-      {emoji}
-    </Text>
-  );
-}
+type IoniconsName = React.ComponentProps<typeof Ionicons>['name'];
+
+const TABS: { name: string; title: string; icon: IoniconsName; iconFocused: IoniconsName }[] = [
+  { name: '(home)',    title: 'Beranda', icon: 'home-outline',        iconFocused: 'home' },
+  { name: '(daftar)',  title: 'Katalog', icon: 'book-outline',        iconFocused: 'book' },
+  { name: '(jadwal)',  title: 'Pesanan', icon: 'receipt-outline',     iconFocused: 'receipt' },
+  { name: '(info)',    title: 'Info',    icon: 'information-circle-outline', iconFocused: 'information-circle' },
+  { name: '(profile)', title: 'Akun',    icon: 'person-outline',       iconFocused: 'person' },
+];
 
 export default function TabLayout() {
+  const c = useColors();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: C.accent,
-        tabBarInactiveTintColor: '#5a7a9a',
+        tabBarActiveTintColor: c.accent,
+        tabBarInactiveTintColor: c.textMuted,
         tabBarStyle: {
-          backgroundColor: C.black,
+          backgroundColor: c.black,
           borderTopWidth: 1,
-          borderTopColor: '#1e2d42',
+          borderTopColor: c.surfaceBorder,
           paddingBottom: 6,
           paddingTop: 6,
           height: 62,
@@ -28,26 +31,22 @@ export default function TabLayout() {
         tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
       }}
     >
-      <Tabs.Screen
-        name="(home)"
-        options={{ title: 'Beranda', tabBarIcon: ({ focused }) => <Icon emoji="🏠" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="(daftar)"
-        options={{ title: 'Daftar', tabBarIcon: ({ focused }) => <Icon emoji="📝" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="(jadwal)"
-        options={{ title: 'Jadwal', tabBarIcon: ({ focused }) => <Icon emoji="📅" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="(info)"
-        options={{ title: 'Info', tabBarIcon: ({ focused }) => <Icon emoji="ℹ️" focused={focused} /> }}
-      />
-      <Tabs.Screen
-        name="(profile)"
-        options={{ title: 'Akun', tabBarIcon: ({ focused }) => <Icon emoji="👤" focused={focused} /> }}
-      />
+      {TABS.map(tab => (
+        <Tabs.Screen
+          key={tab.name}
+          name={tab.name}
+          options={{
+            title: tab.title,
+            tabBarIcon: ({ focused }) => (
+              <Ionicons
+                name={focused ? tab.iconFocused : tab.icon}
+                size={focused ? 24 : 22}
+                color={focused ? c.accent : c.textMuted}
+              />
+            ),
+          }}
+        />
+      ))}
     </Tabs>
   );
 }

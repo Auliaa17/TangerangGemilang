@@ -1,20 +1,22 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { C } from '../../../constants/theme';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useColors } from '../../../contexts/ThemeContext';
+import { useStyles } from '../../../utils/useStyles';
 
 const FAQS = [
-  { q: 'Apa itu Sekolah Bola Voli Tangerang Gemilang?', a: 'Sekolah Bola Voli Tangerang Gemilang adalah lembaga pendidikan olahraga yang berdedikasi mencetak atlet bola voli berprestasi. Kami membina atlet dari kategori U-12 hingga Senior.' },
-  { q: 'Berapa biaya pendaftaran?', a: 'Biaya pendaftaran bervariasi tergantung kategori usia. Hubungi kami di info@voligemilang.id atau datang langsung ke GOR Tangerang Gemilang untuk informasi biaya terkini.' },
-  { q: 'Dimana lokasi latihan?', a: 'Semua sesi latihan dilaksanakan di GOR Tangerang Gemilang, Jl. Bola Voli No. 1, Tangerang. Fasilitas lengkap dengan lapangan standar nasional.' },
-  { q: 'Apakah ada tes masuk?', a: 'Ya, ada sesi seleksi untuk menentukan kategori dan kelompok latihan yang sesuai. Seleksi bersifat ramah dan tidak menghalangi calon atlet untuk bergabung.' },
-  { q: 'Bagaimana cara mendaftar?', a: 'Klik tab "Daftar" di aplikasi ini, isi formulir pendaftaran secara lengkap, dan tunggu konfirmasi dari tim kami. Pendaftaran juga bisa dilakukan langsung di sekretariat.' },
-  { q: 'Berapa lama durasi latihan?', a: 'Setiap sesi latihan berlangsung 2 jam. Frekuensi latihan 2–3 kali seminggu tergantung kategori. Lihat jadwal lengkap di tab "Jadwal".' },
-  { q: 'Apakah ada seragam khusus?', a: 'Atlet yang diterima akan mendapatkan seragam latihan resmi Tangerang Gemilang. Untuk pendaftar 50 pertama, seragam diberikan gratis.' },
-  { q: 'Siapa saja pelatih kami?', a: 'Tim pelatih kami terdiri dari: Coach Budi Santoso (U-12/U-14), Coach Hendra Prasetyo (U-16), Coach Dewi Anggraini (U-18), dan Coach Agus Wijaya (Senior). Semua berpengalaman di kompetisi nasional.' },
+  { q: 'Bagaimana cara memesan buku?', a: 'Pilih buku yang kamu suka dari katalog, klik tombol +, lalu lanjutkan ke halaman pesanan untuk checkout.' },
+  { q: 'Berapa lama waktu pengiriman?', a: 'Pengiriman dalam kota 1-2 hari, luar kota 3-7 hari kerja tergantung lokasi dan ekspedisi.' },
+  { q: 'Apakah ada minimal pembelian?', a: 'Tidak ada minimal pembelian. Kamu bisa beli 1 buku pun akan kami proses.' },
+  { q: 'Metode pembayaran apa saja?', a: 'Kami menerima transfer bank (BCA, Mandiri, BRI), GoPay, OVO, dan COD untuk area tertentu.' },
+  { q: 'Bisa retur jika buku rusak?', a: 'Bisa. Laporkan dalam 2x24 jam setelah diterima dengan foto bukti, kami akan ganti dengan buku baru.' },
+  { q: 'Apakah ada diskon untuk pembelian banyak?', a: 'Ya, kami memberikan diskon khusus untuk pembelian grosir minimal 10 buku. Hubungi kami untuk detailnya.' },
+  { q: 'Bagaimana cara melacak pesanan?', a: 'Cek tab Pesanan di aplikasi. Nomor resi akan dikirim via WhatsApp setelah paket dikirim.' },
+  { q: 'Apakah buku yang dijual orisinal?', a: '100% orisinal. Kami hanya menjual buku dari penerbit resmi dan distributor terpercaya.' },
 ];
 
 export default function FAQScreen() {
+  const c = useColors();
   const [open, setOpen] = useState<number | null>(null);
 
   return (
@@ -61,26 +63,26 @@ export default function FAQScreen() {
   );
 }
 
-const s = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.purpleBg },
-  hero: { backgroundColor: C.purple, alignItems: 'center', paddingTop: 52, paddingBottom: 28, paddingHorizontal: 20, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
+const s = useStyles((c) => ({
+  container: { flex: 1, backgroundColor: c.black },
+  hero: { backgroundColor: c.purple, alignItems: 'center', paddingTop: 52, paddingBottom: 28, paddingHorizontal: 20, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 },
   backBtn: { position: 'absolute', top: 52, left: 20, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  backText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+  backText: { color: c.textPrimary, fontWeight: '700', fontSize: 14 },
   heroIcon: { width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center', marginBottom: 12, marginTop: 20, borderWidth: 2, borderColor: 'rgba(255,255,255,0.35)' },
   heroEmoji: { fontSize: 36 },
-  heroTitle: { fontSize: 22, fontWeight: '900', color: '#fff', marginBottom: 4 },
+  heroTitle: { fontSize: 22, fontWeight: '900', color: c.textPrimary, marginBottom: 4 },
   heroSub: { fontSize: 13, color: 'rgba(255,255,255,0.82)' },
   body: { padding: 16 },
-  card: { backgroundColor: '#fff', borderRadius: 16, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: C.grayBorder, shadowColor: C.purple, shadowOpacity: 0.05, shadowRadius: 6, elevation: 2 },
-  cardOpen: { borderColor: C.purpleLight, backgroundColor: C.purpleSoft },
+  card: { backgroundColor: c.surface, borderRadius: 16, padding: 16, marginBottom: 10, borderWidth: 1, borderColor: c.surfaceBorder },
+  cardOpen: { borderColor: c.purpleLight, backgroundColor: c.navyLight },
   cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
-  question: { flex: 1, fontSize: 14, fontWeight: '700', color: C.navy, lineHeight: 20 },
-  chevron: { fontSize: 12, color: C.purple, marginTop: 2 },
+  question: { flex: 1, fontSize: 14, fontWeight: '700', color: c.textPrimary, lineHeight: 20 },
+  chevron: { fontSize: 12, color: c.accent, marginTop: 2 },
   answerWrap: { marginTop: 12 },
-  answerDivider: { height: 1, backgroundColor: C.purpleLight, marginBottom: 12 },
-  answer: { fontSize: 13, color: C.gray, lineHeight: 20 },
-  ctaCard: { backgroundColor: C.navy, borderRadius: 18, padding: 20, alignItems: 'center', marginTop: 8 },
+  answerDivider: { height: 1, backgroundColor: c.purpleLight, marginBottom: 12 },
+  answer: { fontSize: 13, color: c.textSecondary, lineHeight: 20 },
+  ctaCard: { backgroundColor: c.navy, borderRadius: 18, padding: 20, alignItems: 'center', marginTop: 8 },
   ctaText: { fontSize: 14, color: 'rgba(255,255,255,0.8)', marginBottom: 12 },
-  ctaBtn: { backgroundColor: C.purple, paddingHorizontal: 24, paddingVertical: 10, borderRadius: 14 },
-  ctaBtnText: { color: '#fff', fontWeight: '800', fontSize: 14 },
-});
+  ctaBtn: { backgroundColor: c.accent, paddingHorizontal: 24, paddingVertical: 10, borderRadius: 14 },
+  ctaBtnText: { color: c.white, fontWeight: '800', fontSize: 14 },
+}));

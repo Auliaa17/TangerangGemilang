@@ -1,0 +1,234 @@
+{
+  "users": [
+    {
+      "id": "3dde77da-169f-42f5-9a24-534a05784fd5",
+      "name": "Admin Tangerang Gemilang",
+      "email": "admin@voligemilang.id",
+      "password": "$2a$10$DjU48XsdggdeLWVduIV1P.lydihXBHgGPdLxlLGVmHbOhZXC7GYWK",
+      "phone": "085178118443",
+      "role": "admin",
+      "created_at": "2026-06-27T03:12:27.001Z"
+    },
+    {
+      "id": "1f93b139-bbc7-4377-8439-ac330af3ae06",
+      "name": "Sandra Dwi",
+      "email": "sandra@gmail.com",
+      "password": "$2a$10$kpYp2I8yVgjxx3Rsf7DWFOQsnjcCu.UYU42FfTf31HxcCO1Nw1Dga",
+      "phone": "08123456789",
+      "role": "user",
+      "created_at": "2026-06-27T03:12:27.886Z"
+    },
+    {
+      "id": "3b7c669f-4087-4ffa-b048-fab176562781",
+      "name": "Test User",
+      "email": "test@example.com",
+      "password": "$2a$10$DxNMeotzerG3wMMfQD3U7e1m3t9gKGE9w17604.aBZMCCg.BQa6LO",
+      "role": "user",
+      "created_at": "2026-07-01T16:16:27.355Z"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "c0058202-618d-4a5d-95d6-d20bccdfaeb8",
+      "user_id": "guest",
+      "full_name": "Test Atlet",
+      "birth_date": "2010-01-01",
+      "gender": "Laki-laki",
+      "address": "Tangerang",
+      "phone": "081234567890",
+      "parent_name": "Orang Tua",
+      "parent_phone": "081234567891",
+      "category": "U-16",
+      "position": "Setter",
+      "experience": "Pemula",
+      "school": null,
+      "notes": null,
+      "status": "pending",
+      "created_at": "2026-06-28T01:44:27.891Z",
+      "updated_at": "2026-06-28T01:44:27.891Z"
+    },
+    {
+      "id": "07726e88-3fc2-4150-bca8-bcbb7e346fe1",
+      "user_id": "guest",
+      "full_name": "Sandra Aulia",
+      "birth_date": "17 Februari 2005",
+      "gender": "Perempuan",
+      "address": "Perumahan Kemuning Permai blok c2/18",
+      "phone": "081315371121",
+      "parent_name": "Nila",
+      "parent_phone": "081315371121",
+      "category": "U-12",
+      "position": "Setter",
+      "experience": "Pemula",
+      "school": null,
+      "notes": null,
+      "status": "pending",
+      "created_at": "2026-06-28T01:48:12.820Z",
+      "updated_at": "2026-06-28T01:48:12.820Z"
+    }
+  ],
+  "schedules": [
+    {
+      "id": "2138ad32-cd95-43de-91ba-ded3dcbb91f9",
+      "title": "Putra/Putri A Senior",
+      "category": "Senior",
+      "day": "Selasa",
+      "time_start": "17:00",
+      "time_end": "20:00",
+      "location": "GOR PWS",
+      "coach": "Bambang Siswantoro",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "e9f27d6d-2fd9-440a-b916-55a6e8745eec",
+      "title": "Putri C",
+      "category": "Putri C",
+      "day": "Rabu",
+      "time_start": "17:30",
+      "time_end": "20:30",
+      "location": "GOR Sudirman",
+      "coach": "Muhammad Rifki",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "f11613ae-cc5f-4ab3-8077-75e71748ebf8",
+      "title": "Putra/Putri C",
+      "category": "Putra/Putri C",
+      "day": "Kamis",
+      "time_start": "16:00",
+      "time_end": "18:00",
+      "location": "GOR PWS",
+      "coach": "Arif Rohman Habibie",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "17e381ea-979b-49ca-a305-7bbd4d22c17d",
+      "title": "Putri B",
+      "category": "Putri B",
+      "day": "Kamis",
+      "time_start": "16:00",
+      "time_end": "19:00",
+      "location": "GOR PWS",
+      "coach": "Muhammad Rifki",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "15809199-4d2f-4729-a758-8045a073bc62",
+      "title": "Putri A",
+      "category": "Putri A",
+      "day": "Kamis",
+      "time_start": "17:00",
+      "time_end": "19:30",
+      "location": "GOR PWS",
+      "coach": "Bambang Siswantoro",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "6a6b0628-c025-4f98-982e-b4cc850c9c14",
+      "title": "Putra/Putri C",
+      "category": "Putra/Putri C",
+      "day": "Sabtu",
+      "time_start": "11:00",
+      "time_end": "14:00",
+      "location": "GOR PWS",
+      "coach": "Arif Rohman Habibie",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "04d99a6a-50e1-4205-b457-af9f7a20a65f",
+      "title": "Putra/Putri B",
+      "category": "Putra/Putri B",
+      "day": "Sabtu",
+      "time_start": "13:00",
+      "time_end": "15:30",
+      "location": "GOR PWS",
+      "coach": "Muhammad Rifki",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "13f324e7-2e2e-4adc-aca6-5580b209294e",
+      "title": "Putra/Putri A",
+      "category": "Putra/Putri A",
+      "day": "Sabtu",
+      "time_start": "14:00",
+      "time_end": "17:00",
+      "location": "GOR PWS",
+      "coach": "Bambang Siswantoro",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "dab77f9c-0f1e-4057-8a1b-ed843df8fce6",
+      "title": "Putra/Putri C",
+      "category": "Putra/Putri C",
+      "day": "Minggu",
+      "time_start": "11:00",
+      "time_end": "14:00",
+      "location": "GOR PWS",
+      "coach": "Arif Rohman Habibie",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "f0c5e802-7715-45ea-b366-201c148563d6",
+      "title": "Putra/Putri B",
+      "category": "Putra/Putri B",
+      "day": "Minggu",
+      "time_start": "13:00",
+      "time_end": "15:30",
+      "location": "GOR PWS",
+      "coach": "Muhammad Rifki",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "46cac9e9-23da-4838-b1a0-d8c159926097",
+      "title": "Putra/Putri A",
+      "category": "Putra/Putri A",
+      "day": "Minggu",
+      "time_start": "14:00",
+      "time_end": "17:00",
+      "location": "GOR PWS",
+      "coach": "Bambang Siswantoro",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "22164a2d-315b-489e-977e-595b3cf465e3",
+      "title": "Pendaftaran Atlet Baru Dibuka!",
+      "content": "Sekolah Bola Voli Tangerang Gemilang membuka pendaftaran atlet baru untuk semua kategori usia. Segera daftarkan dirimu dan raih prestasi bersama kami!",
+      "priority": "penting",
+      "created_at": "2026-06-27T03:12:27.887Z"
+    },
+    {
+      "id": "682e1aff-1427-4577-b087-2ffb3cca77f2",
+      "title": "Jadwal Seleksi Bulan Juli 2026",
+      "content": "Seleksi perdana akan dilaksanakan pada 5 Juli 2026 di GOR Tangerang Gemilang. Peserta wajib membawa peralatan olahraga lengkap.",
+      "priority": "penting",
+      "created_at": "2026-06-27T03:12:27.888Z"
+    },
+    {
+      "id": "b2f98793-abfb-4584-9b97-aeb20a2e9fed",
+      "title": "Selamat kepada Tim U-16!",
+      "content": "Tim U-16 Tangerang Gemilang meraih Juara 2 pada Turnamen Voli Pelajar Banten 2026. Terus semangat!",
+      "priority": "normal",
+      "created_at": "2026-06-27T03:12:27.888Z"
+    }
+  ],
+  "qna": [
+    {
+      "id": "1782612267963",
+      "name": "salsa",
+      "question": "jamberapa kira kira ada jadwal latihan?",
+      "answer": "ada dibagian infolatihan di website ini",
+      "created_at": "2026-06-28T02:04:27.963Z",
+      "answered_at": "2026-06-28T02:16:18.654Z"
+    },
+    {
+      "id": "1782614671541",
+      "name": "caca",
+      "question": "Berapa biaya pendaftaran?",
+      "answer": "sekitaran 50.000",
+      "created_at": "2026-06-28T02:44:31.541Z",
+      "answered_at": "2026-06-28T02:45:03.067Z"
+    }
+  ]
+}
