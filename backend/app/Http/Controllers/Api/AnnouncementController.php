@@ -14,7 +14,7 @@ class AnnouncementController extends Controller
     {
         $announcements = Announcement::orderByDesc('created_at')->get();
 
-        return response()->json($announcements);
+        return response()->json(['announcements' => $announcements]);
     }
 
     public function store(Request $request): JsonResponse

@@ -28,14 +28,17 @@ Route::get('/programs', [ProgramController::class, 'index']);
 Route::get('/programs/{id}', [ProgramController::class, 'show']);
 Route::get('/qna', [QnaController::class, 'index']);
 Route::post('/qna', [QnaController::class, 'store']);
+Route::get('/registrations/mine', [RegistrationController::class, 'mine']);
 
 // Protected routes
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/auth/logout', [AuthController::class, 'logout']);
     Route::get('/auth/me', [AuthController::class, 'me']);
+    Route::put('/auth/password', [AuthController::class, 'password']);
 
     Route::get('/users', [UserController::class, 'index']);
     Route::get('/users/{id}', [UserController::class, 'show']);
+    Route::put('/users/me', [UserController::class, 'updateMe']);
     Route::put('/users/{id}', [UserController::class, 'update']);
     Route::delete('/users/{id}', [UserController::class, 'destroy']);
 

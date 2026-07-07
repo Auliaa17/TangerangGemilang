@@ -83,4 +83,28 @@ class UserController extends Controller
 
         return response()->json(['message' => 'User berhasil dihapus']);
     }
+
+    public function updateMe(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        $data = $request->only(['name', 'phone']);
+
+        if ($request->filled('phone')) {
+            $data['phone'] = $request->phone;
+        }
+
+        $user->update($data);
+
+        return response()->json([
+            'message' => 'Profil berhasil diperbarui',
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'role' => $user->role,
+            ],
+        ]);
+    }
 }

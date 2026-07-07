@@ -28,7 +28,7 @@ class RegistrationController extends Controller
 
         $registrations = $query->orderByDesc('created_at')->get();
 
-        return response()->json($registrations);
+        return response()->json(['registrations' => $registrations]);
     }
 
     public function store(Request $request): JsonResponse
@@ -66,7 +66,7 @@ class RegistrationController extends Controller
             'status' => 'pending',
         ]);
 
-        return response()->json($registration, 201);
+        return response()->json(['registration' => $registration], 201);
     }
 
     public function show($id): JsonResponse
@@ -77,7 +77,7 @@ class RegistrationController extends Controller
             return response()->json(['message' => 'Pendaftaran tidak ditemukan'], 404);
         }
 
-        return response()->json($registration);
+        return response()->json(['registration' => $registration]);
     }
 
     public function update(Request $request, $id): JsonResponse
@@ -109,5 +109,18 @@ class RegistrationController extends Controller
         $registration->delete();
 
         return response()->json(['message' => 'Pendaftaran berhasil dihapus']);
+    }
+
+    public function mine(Request $request): JsonResponse
+    {
+        $phone = $request->query('phone');
+
+        if (!$phone) {
+            return response()->json(['registrations' => []]);
+        }
+
+        $registrations = Registration::where('phone', $phone)->orderByDesc('created_at')->get();
+
+        return response()->json(['registrations' => $registrations]);
     }
 }

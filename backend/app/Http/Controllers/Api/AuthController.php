@@ -84,11 +84,32 @@ class AuthController extends Controller
         $user = $request->user();
 
         return response()->json([
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
-            'phone' => $user->phone,
-            'role' => $user->role,
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'role' => $user->role,
+                'created_at' => $user->created_at,
+            ],
         ]);
+    }
+
+    public function password(Request $request): JsonResponse
+    {
+        $request->validate([
+            'currentPassword' => 'required',
+            'newPassword' => 'required|min:6',
+        ]);
+
+        $user = $request->user();
+
+        if (!Hash::check($request->currentPassword, $user->password)) {
+            return response()->json(['message' => 'Password lama salah'], 401);
+        }
+
+        $user->update(['password' => Hash::make($request->newPassword)]);
+
+        return response()->json(['message' => 'Password berhasil diperbarui']);
     }
 }

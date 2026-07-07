@@ -14,7 +14,7 @@ class QnaController extends Controller
     {
         $qnas = Qna::orderByDesc('created_at')->get();
 
-        return response()->json($qnas);
+        return response()->json(['qna' => $qnas]);
     }
 
     public function store(Request $request): JsonResponse
@@ -30,7 +30,7 @@ class QnaController extends Controller
             'question' => $request->question,
         ]);
 
-        return response()->json($qna, 201);
+        return response()->json(['qna' => $qna], 201);
     }
 
     public function show($id): JsonResponse
