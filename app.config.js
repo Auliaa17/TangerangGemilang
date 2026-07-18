@@ -17,7 +17,7 @@ const env = fs.existsSync(envPath)
 const apiUrl =
   process.env.EXPO_PUBLIC_API_URL ||
   env.EXPO_PUBLIC_API_URL ||
-  undefined;
+  'https://service-eldercare-porthole.ngrok-free.dev';
 
 module.exports = () => ({
   ...appJson,
