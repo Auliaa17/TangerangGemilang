@@ -1,0 +1,14 @@
+node_modules/
+backend/node_modules/
+backend-node/node_modules/
+backend-node/data/
+backend-node/data/backups/
+backend-node/backend.log
+backend-node/backend.err
+backend/.git/
+.git/
+.expo/
+dist/
+web-build/
+*.log
+*.db
