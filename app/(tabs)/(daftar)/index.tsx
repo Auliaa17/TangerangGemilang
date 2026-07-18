@@ -73,7 +73,7 @@ export default function CatalogScreen() {
             <Text style={s.heroTitle}>📚 Katalog Buku</Text>
             <Text style={s.heroSub}>Temukan buku favoritmu</Text>
           </View>
-          <TouchableOpacity style={s.cartBtn} onPress={() => router.push('/(tabs)/(daftar)/checkout' as any)} activeOpacity={0.8}>
+          <TouchableOpacity style={s.cartBtn} onPress={() => router.navigate('/(tabs)/(daftar)/checkout' as any)} activeOpacity={0.8}>
             <Text style={s.cartIcon}>🛒</Text>
             {count > 0 && (
               <View style={s.cartBadge}>
@@ -147,7 +147,7 @@ export default function CatalogScreen() {
                         author: book.author, price: book.price,
                         priceNum: parsePrice(book.price),
                       });
-                      router.push('/(tabs)/(daftar)/checkout' as any);
+                      router.navigate('/(tabs)/(daftar)/checkout' as any);
                     }} activeOpacity={0.85}>
                       <Text style={s.beliBtnText}>Beli Sekarang</Text>
                     </TouchableOpacity>

@@ -110,12 +110,12 @@ export default function CheckoutScreen() {
 
           <View style={s.btnRow}>
             <TouchableOpacity style={s.primaryBtn} onPress={() => {
-              router.push('/(tabs)/(jadwal)' as any);
+              router.navigate('/(tabs)/(jadwal)' as any);
             }} activeOpacity={0.85}>
               <Text style={s.primaryBtnText}>Lihat Pesanan Saya</Text>
             </TouchableOpacity>
             <TouchableOpacity style={s.secondaryBtn} onPress={() => {
-              router.push('/(tabs)/(daftar)' as any);
+              router.navigate('/(tabs)/(daftar)' as any);
             }} activeOpacity={0.85}>
               <Text style={s.secondaryBtnText}>Belanja Lagi</Text>
             </TouchableOpacity>

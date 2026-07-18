@@ -24,6 +24,7 @@ const MENU_GROUPS = [
 ];
 
 const ADMIN_MENU = [
+  { icon: '📊', label: 'Dashboard Keuangan',  route: '/(tabs)/(profile)/admin-dashboard', desc: 'Pemasukan & pengeluaran' },
   { icon: '💬', label: 'Kelola QnA',          route: '/(tabs)/(profile)/admin-qna', desc: 'Jawab pertanyaan pengguna' },
 ];
 
@@ -80,7 +81,7 @@ export default function ProfileScreen() {
               <TouchableOpacity
                 key={item.route}
                 style={[s.menuItem, idx < ADMIN_MENU.length - 1 && s.menuItemBorder]}
-                onPress={() => router.push(item.route as any)}
+                onPress={() => router.navigate(item.route as any)}
                 activeOpacity={0.7}
               >
                 <View style={[s.menuIconWrap, s.menuIconAdmin]}>
@@ -106,7 +107,7 @@ export default function ProfileScreen() {
               <TouchableOpacity
                 key={item.route}
                 style={[s.menuItem, idx < group.items.length - 1 && s.menuItemBorder]}
-                onPress={() => router.push(item.route as any)}
+                onPress={() => router.navigate(item.route as any)}
                 activeOpacity={0.7}
               >
                 <View style={s.menuIconWrap}><Text style={s.menuIcon}>{item.icon}</Text></View>
@@ -165,7 +166,7 @@ const s = useStyles((c) => ({
   heroEmail: { fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 12 },
   heroBadge: { backgroundColor: c.accent, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 6 },
   heroBadgeText: { color: c.white, fontSize: 12, fontWeight: '800' },
-  statsCard: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', backgroundColor: c.surface, marginHorizontal: 16, marginTop: -18, borderRadius: 20, paddingVertical: 18, borderWidth: 1, borderColor: c.surfaceBorder, shadowColor: c.black, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: 5, marginBottom: 24, boxShadow: '0 4px 8px rgba(0,0,0,0.3)' },
+  statsCard: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', backgroundColor: c.surface, marginHorizontal: 16, marginTop: -18, borderRadius: 20, paddingVertical: 18, borderWidth: 1, borderColor: c.surfaceBorder, elevation: 5, marginBottom: 24, boxShadow: '0 4px 8px rgba(0,0,0,0.3)' },
   statItem: { alignItems: 'center', flex: 1 },
   statIcon: { fontSize: 22, marginBottom: 4 },
   statVal: { fontSize: 18, fontWeight: '900', color: c.accentLight },

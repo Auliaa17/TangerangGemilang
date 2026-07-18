@@ -5,28 +5,30 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "tokobukuaul",
-    "userInterfaceStyle": "dark",
+    "scheme": "myapp",
+    "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "id.tokobukuaul.app"
+      "bundleIdentifier": "com.aulia.tokobukuaul"
     },
     "android": {
-      "package": "id.tokobukuaul.app",
+      "package": "com.aulia.tokobukuaul",
       "versionCode": 1,
+      "usesCleartextTraffic": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png",
-        "backgroundColor": "#0f3460"
-      },
-      "edgeToEdgeEnabled": true,
-      "permissions": [
-        "INTERNET"
-      ]
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      }
     },
     "web": {
+      "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
@@ -38,20 +40,12 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#3E2723",
-          "dark": {
-        "backgroundColor": "#3E2723"
-          }
+          "backgroundColor": "#ffffff"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    },
-    "extra": {
-      "eas": {
-        "projectId": "toko-buku-aul"
-      }
     }
   }
 }

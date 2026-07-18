@@ -3,7 +3,7 @@
     {
       "id": "3dde77da-169f-42f5-9a24-534a05784fd5",
       "name": "Admin Updated",
-      "email": "admin@voligemilang.id",
+      "email": "admin@tokobukuaul.id",
       "password": "$2a$10$DjU48XsdggdeLWVduIV1P.lydihXBHgGPdLxlLGVmHbOhZXC7GYWK",
       "phone": "085178118443",
       "role": "admin",
@@ -210,22 +210,22 @@
   "announcements": [
     {
       "id": "22164a2d-315b-489e-977e-595b3cf465e3",
-      "title": "Pendaftaran Atlet Baru Dibuka!",
-      "content": "Sekolah Bola Voli Tangerang Gemilang membuka pendaftaran atlet baru untuk semua kategori usia. Segera daftarkan dirimu dan raih prestasi bersama kami!",
+      "title": "Promo Spesial!",
+      "content": "Toko Buku Aul menghadirkan promo spesial untuk setiap pembelian buku. Dapatkan diskon menarik untuk setiap pembelian!",
       "priority": "penting",
       "created_at": "2026-06-27T03:12:27.887Z"
     },
     {
       "id": "682e1aff-1427-4577-b087-2ffb3cca77f2",
-      "title": "Jadwal Seleksi Bulan Juli 2026",
-      "content": "Seleksi perdana akan dilaksanakan pada 5 Juli 2026 di GOR Tangerang Gemilang. Peserta wajib membawa peralatan olahraga lengkap.",
+      "title": "Koleksi Buku Baru!",
+      "content": "Koleksi buku terbaru sudah tersedia. Temukan berbagai judul buku menarik dari penulis terkenal.",
       "priority": "penting",
       "created_at": "2026-06-27T03:12:27.888Z"
     },
     {
       "id": "b2f98793-abfb-4584-9b97-aeb20a2e9fed",
-      "title": "Selamat kepada Tim U-16!",
-      "content": "Tim U-16 Tangerang Gemilang meraih Juara 2 pada Turnamen Voli Pelajar Banten 2026. Terus semangat!",
+      "title": "Selamat Membaca!",
+      "content": "Temukan pengalaman membaca yang menyenangkan bersama Toko Buku Aul. Buku berkualitas dengan harga terbaik.",
       "priority": "normal",
       "created_at": "2026-06-27T03:12:27.888Z"
     }

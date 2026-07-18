@@ -3,13 +3,18 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const db = require('../db');
 const { authMiddleware } = require('../middleware/auth');
+const { sanitize } = require('../middleware/sanitize');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'tokobukuaul_secret_2026';
+if (!process.env.JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET environment variable is required');
+  process.exit(1);
+}
+const JWT_SECRET = process.env.JWT_SECRET;
 const safe = u => { const { password, ...r } = u; return r; };
 const token = u => jwt.sign({ id: u.id, email: u.email, role: u.role }, JWT_SECRET, { expiresIn: '7d' });
 
 router.post('/register', async (req, res) => {
-  const { name, email, password, phone } = req.body;
+  const { name, email, password, phone } = sanitize(req.body, ['name', 'email', 'password', 'phone']);
   if (!name || !email || !password) return res.status(400).json({ message: 'Nama, email, dan password wajib diisi' });
   if (password.length < 6) return res.status(400).json({ message: 'Password minimal 6 karakter' });
   if (await db.findUserByEmail(email)) return res.status(409).json({ message: 'Email sudah terdaftar' });

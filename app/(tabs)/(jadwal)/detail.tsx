@@ -37,7 +37,7 @@ const STATUS_INDEX: Record<string, number> = {
 export default function OrderDetailScreen() {
   const c = useColors();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { orders } = useCart();
+  const { orders, nextStatus, deleteOrder } = useCart();
 
   const order = orders.find(o => o.id === id) ?? null;
 
@@ -60,7 +60,6 @@ export default function OrderDetailScreen() {
   const currentIdx = STATUS_INDEX[detailOrder.status];
   const isCancelled = detailOrder.status === 'dibatalkan';
   const isDone = detailOrder.status === 'selesai';
-  const { nextStatus, deleteOrder } = useCart();
 
   return (
     <View style={s.wrapper}>

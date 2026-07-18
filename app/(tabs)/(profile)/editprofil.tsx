@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { useColors } from '../../../contexts/ThemeContext';
 import { useStyles } from '../../../utils/useStyles';
 import apiFetch from '../../../services/api';
 import { useProfile } from './_layout';
@@ -80,7 +80,7 @@ const s = useStyles((c) => ({
   msgError: { backgroundColor: c.redBg, borderColor: c.redBg },
   msgSuccess: { backgroundColor: c.greenBg, borderColor: c.greenBg },
   msgText: { fontSize: 13, fontWeight: '600' },
-  saveBtn: { backgroundColor: c.accent, paddingVertical: 16, borderRadius: 18, alignItems: 'center', shadowColor: c.accent, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 5, boxShadow: '0 4px 8px rgba(0,0,0,0.4)' },
+  saveBtn: { backgroundColor: c.accent, paddingVertical: 16, borderRadius: 18, alignItems: 'center', elevation: 5, boxShadow: '0 4px 8px rgba(0,0,0,0.4)' },
   saveBtnDisabled: { opacity: 0.6 },
   saveBtnText: { color: c.white, fontWeight: '900', fontSize: 16 },
 }));

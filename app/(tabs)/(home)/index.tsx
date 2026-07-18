@@ -92,15 +92,15 @@ export default function HomeScreen() {
 
         {/* Quick Actions */}
         <View style={s.quickRow}>
-          <TouchableOpacity style={s.quickBtn} onPress={() => router.push('/(tabs)/(daftar)' as any)} activeOpacity={0.8}>
+          <TouchableOpacity style={s.quickBtn} onPress={() => router.navigate('/(tabs)/(daftar)' as any)} activeOpacity={0.8}>
             <Text style={s.quickIcon}>📚</Text>
             <Text style={s.quickLabel}>Lihat{'\n'}Katalog</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={s.quickBtn} onPress={() => router.push('/(tabs)/(jadwal)' as any)} activeOpacity={0.8}>
+          <TouchableOpacity style={s.quickBtn} onPress={() => router.navigate('/(tabs)/(jadwal)' as any)} activeOpacity={0.8}>
             <Text style={s.quickIcon}>📦</Text>
             <Text style={s.quickLabel}>Pesanan{'\n'}Saya</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={s.quickBtn} onPress={() => router.push('/(tabs)/(info)' as any)} activeOpacity={0.8}>
+          <TouchableOpacity style={s.quickBtn} onPress={() => router.navigate('/(tabs)/(info)' as any)} activeOpacity={0.8}>
             <Text style={s.quickIcon}>ℹ️</Text>
             <Text style={s.quickLabel}>Tentang{'\n'}Kami</Text>
           </TouchableOpacity>
@@ -113,7 +113,7 @@ export default function HomeScreen() {
           {CATEGORIES(c).map(cat => (
             <TouchableOpacity key={cat.label}
               style={[s.catCard, { backgroundColor: cat.color }]}
-              onPress={() => router.push('/(tabs)/(daftar)' as any)}
+              onPress={() => router.navigate('/(tabs)/(daftar)' as any)}
               activeOpacity={0.85}>
               <Text style={s.catIcon}>{cat.icon}</Text>
               <Text style={s.catLabel}>{cat.label}</Text>
@@ -129,7 +129,7 @@ export default function HomeScreen() {
           style={s.featuredScroll} contentContainerStyle={s.featuredContent}>
           {FEATURED(c).map((book, i) => (
             <TouchableOpacity key={i} style={s.featuredCard} activeOpacity={0.85}
-              onPress={() => router.push('/(tabs)/(daftar)' as any)}>
+              onPress={() => router.navigate('/(tabs)/(daftar)' as any)}>
               <View style={s.featuredTop}>
                 <Image source={book.img} style={s.featuredCoverImg} resizeMode="cover" />
               </View>
@@ -150,7 +150,7 @@ export default function HomeScreen() {
         )}
         {promos.map(a => (
           <TouchableOpacity key={a.id} style={[s.promoCard]} activeOpacity={0.85}
-            onPress={() => router.push('/(tabs)/(home)/promo' as any)}>
+            onPress={() => router.navigate('/(tabs)/(home)/promo' as any)}>
             <Text style={s.promoLabel}>PROMO</Text>
             <Text style={s.promoTitle}>{a.title}</Text>
             <Text style={s.promoBody} numberOfLines={3}>{a.content}</Text>
@@ -160,7 +160,7 @@ export default function HomeScreen() {
 
         {/* CTA */}
         <TouchableOpacity style={s.cta}
-          onPress={() => router.push('/(tabs)/(daftar)' as any)} activeOpacity={0.85}>
+          onPress={() => router.navigate('/(tabs)/(daftar)' as any)} activeOpacity={0.85}>
           <Logo size={44} />
           <View style={{ flex: 1 }}>
             <Text style={s.ctaTitle}>Jelajahi Koleksi Buku</Text>

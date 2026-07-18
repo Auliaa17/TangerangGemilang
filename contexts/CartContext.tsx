@@ -1,4 +1,8 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const CART_KEY = 'aul_cart';
+const ORDERS_KEY = 'aul_orders';
 
 export type CartItem = {
   id: string;
@@ -43,8 +47,30 @@ const CartContext = createContext<CartContextType | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [orders, setOrders] = useState<PlacedOrder[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
-  const addItem = (book: Omit<CartItem, 'qty'>) => {
+  useEffect(() => {
+    (async () => {
+      try {
+        const results = await AsyncStorage.getMany([CART_KEY, ORDERS_KEY]);
+        if (results[CART_KEY]) setItems(JSON.parse(results[CART_KEY]!));
+        if (results[ORDERS_KEY]) setOrders(JSON.parse(results[ORDERS_KEY]!));
+      } catch {}
+      setLoaded(true);
+    })();
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
+    AsyncStorage.setItem(CART_KEY, JSON.stringify(items)).catch(() => {});
+  }, [items, loaded]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    AsyncStorage.setItem(ORDERS_KEY, JSON.stringify(orders)).catch(() => {});
+  }, [orders, loaded]);
+
+  const addItem = useCallback((book: Omit<CartItem, 'qty'>) => {
     setItems(prev => {
       const exist = prev.find(i => i.id === book.id);
       if (exist) {
@@ -54,51 +80,58 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return [...prev, { ...book, qty: 1 }];
     });
-  };
+  }, []);
 
-  const removeItem = (id: string) => {
+  const removeItem = useCallback((id: string) => {
     setItems(prev => prev.filter(i => i.id !== id));
-  };
+  }, []);
 
-  const updateQty = (id: string, qty: number) => {
-    if (qty <= 0) { removeItem(id); return; }
+  const updateQty = useCallback((id: string, qty: number) => {
+    if (qty <= 0) {
+      setItems(prev => prev.filter(i => i.id !== id));
+      return;
+    }
     setItems(prev => prev.map(i =>
       i.id === id ? { ...i, qty } : i
     ));
-  };
+  }, []);
 
-  const clearCart = () => setItems([]);
+  const clearCart = useCallback(() => setItems([]), []);
 
-  const placeOrder = (name: string, address: string, phone: string, payment: string) => {
+  const placeOrder = useCallback((name: string, address: string, phone: string, payment: string) => {
     const today = new Date();
     const dateStr = today.toLocaleDateString('id-ID', {
       day: 'numeric', month: 'short', year: 'numeric',
     });
-    const order: PlacedOrder = {
-      id: 'INV-' + String(Date.now()).slice(-6),
-      date: dateStr,
-      items: items.map(i => i.title).join(', '),
-      total: 'Rp ' + total.toLocaleString('id-ID'),
-      totalNum: total,
-      status: 'dibuat',
-      emoji: '📦',
-      customerName: name,
-      address,
-      phone,
-      payment,
-    };
-    setOrders(prev => [order, ...prev]);
-    clearCart();
-    return order;
-  };
+    let orderTotal = 0;
+    setItems(prev => {
+      orderTotal = prev.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
+      const order: PlacedOrder = {
+        id: 'INV-' + String(Date.now()).slice(-6) + '-' + Math.random().toString(36).slice(-4),
+        date: dateStr,
+        items: prev.map(i => i.title).join(', '),
+        total: 'Rp ' + orderTotal.toLocaleString('id-ID'),
+        totalNum: orderTotal,
+        status: 'dibuat',
+        emoji: '📦',
+        customerName: name,
+        address,
+        phone,
+        payment,
+      };
+      setOrders(prevOrders => [order, ...prevOrders]);
+      return [];
+    });
+    return { id: '', date: dateStr, items: '', total: '', totalNum: 0, status: 'dibuat', emoji: '📦', customerName: name, address, phone, payment } as PlacedOrder;
+  }, []);
 
-  const updateOrderStatus = (id: string, status: PlacedOrder['status']) => {
+  const updateOrderStatus = useCallback((id: string, status: PlacedOrder['status']) => {
     setOrders(prev => prev.map(o =>
       o.id === id ? { ...o, status, emoji: status === 'dibatalkan' ? '❌' : '📦' } : o
     ));
-  };
+  }, []);
 
-  const nextStatus = (id: string) => {
+  const nextStatus = useCallback((id: string) => {
     const flow: PlacedOrder['status'][] = ['dibuat', 'diproses', 'dikirim', 'selesai'];
     setOrders(prev => prev.map(o => {
       if (o.id !== id) return o;
@@ -108,17 +141,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
       }
       return o;
     }));
-  };
+  }, []);
 
-  const deleteOrder = (id: string) => {
+  const deleteOrder = useCallback((id: string) => {
     setOrders(prev => prev.filter(o => o.id !== id));
-  };
+  }, []);
 
-  const total = items.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
-  const count = items.reduce((sum, i) => sum + i.qty, 0);
+  const total = useMemo(() => items.reduce((sum, i) => sum + i.priceNum * i.qty, 0), [items]);
+  const count = useMemo(() => items.reduce((sum, i) => sum + i.qty, 0), [items]);
+
+  const value = useMemo(() => ({
+    items, total, addItem, removeItem, updateQty, clearCart, count,
+    orders, placeOrder, updateOrderStatus, nextStatus, deleteOrder,
+  }), [items, orders, total, count, addItem, removeItem, updateQty, clearCart, placeOrder, updateOrderStatus, nextStatus, deleteOrder]);
 
   return (
-    <CartContext.Provider value={{ items, total, addItem, removeItem, updateQty, clearCart, count, orders, placeOrder, updateOrderStatus, nextStatus, deleteOrder }}>
+    <CartContext.Provider value={value}>
       {children}
     </CartContext.Provider>
   );

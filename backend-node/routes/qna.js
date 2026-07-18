@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const db = require('../db');
+const { authMiddleware, adminOnly } = require('../middleware/auth');
 
 router.get('/', async (req, res) => {
   const list = await db.getQna();
@@ -15,13 +16,7 @@ router.post('/', async (req, res) => {
   return res.status(201).json({ qna: item });
 });
 
-router.patch('/:id/answer', async (req, res) => {
-  const auth = req.headers.authorization || '';
-  const isLocal = req.ip === '::1' || req.ip === '127.0.0.1' || req.ip === '::ffff:127.0.0.1';
-
-  if (!isLocal && !auth.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Akses ditolak' });
-  }
+router.patch('/:id/answer', authMiddleware, adminOnly, async (req, res) => {
   const { answer } = req.body;
   if (!answer || !answer.trim()) return res.status(400).json({ message: 'Jawaban wajib diisi' });
 
@@ -30,7 +25,7 @@ router.patch('/:id/answer', async (req, res) => {
   return res.json({ qna: item });
 });
 
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authMiddleware, adminOnly, async (req, res) => {
   const existing = await db.getQna();
   const found = existing.find(q => q.id === req.params.id);
   if (!found) return res.status(404).json({ message: 'Pertanyaan tidak ditemukan' });

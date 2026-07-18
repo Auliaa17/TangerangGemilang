@@ -9,13 +9,16 @@ if (fs.existsSync(envFile)) {
   });
 }
 
+require('express-async-errors');
 const express = require('express');
 const cors = require('cors');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',').map(s => s.trim()) : '*',
+}));
 app.use(express.json());
 
 // ── Routes ──
@@ -25,6 +28,8 @@ app.use('/registrations', require('./routes/registrations'));
 app.use('/schedules', require('./routes/schedules'));
 app.use('/announcements', require('./routes/announcements'));
 app.use('/qna', require('./routes/qna'));
+app.use('/programs', require('./routes/programs'));
+app.use('/finance', require('./routes/finance'));
 
 // ── Health check ──
 app.get('/health', (_, res) => res.json({ status: 'ok', app: 'Toko Buku Aul API', version: '1.0.0' }));

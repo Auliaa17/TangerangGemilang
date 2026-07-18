@@ -155,7 +155,7 @@ export default function InfoScreen() {
         <View style={s.card}>
           <SectionHead title="Kontak & Lokasi" />
           {[
-            { icon: '📍', label: 'Alamat',   val: 'Jl. Buku Indah No. 7\nTangerang, Banten', fn: () => Linking.openURL('https://maps.google.com/?q=Tangerang') },
+            { icon: '📍', label: 'Alamat',   val: 'Gramedia Tangerang City\nJl. Jend. Sudirman No.1, Tanah Tinggi\nTangerang, Banten 15113', fn: () => Linking.openURL('https://maps.google.com/?q=Gramedia+Tangerang+City') },
             { icon: '📞', label: 'Telepon',  val: '0812-3456-7890', fn: () => Linking.openURL('tel:081234567890') },
             { icon: '💬', label: 'WhatsApp', val: '0851-7811-8443', fn: () => Linking.openURL('https://wa.me/6285178118443') },
             { icon: '✉️', label: 'Email',    val: 'tokobukuaul@gmail.com', fn: () => Linking.openURL('mailto:tokobukuaul@gmail.com') },
@@ -178,7 +178,7 @@ export default function InfoScreen() {
 
         {/* CTA */}
         <TouchableOpacity style={s.cta}
-          onPress={() => router.push('/(tabs)/(daftar)' as any)} activeOpacity={0.85}>
+          onPress={() => router.navigate('/(tabs)/(daftar)' as any)} activeOpacity={0.85}>
           <Logo size={42} />
           <View style={{ flex: 1 }}>
             <Text style={s.ctaTitle}>Mulai Belanja</Text>

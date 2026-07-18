@@ -53,7 +53,7 @@ export default function FAQScreen() {
 
         <View style={s.ctaCard}>
           <Text style={s.ctaText}>Masih ada pertanyaan lain?</Text>
-          <TouchableOpacity style={s.ctaBtn} onPress={() => router.push('/(tabs)/(home)/kontakkami' as any)}>
+          <TouchableOpacity style={s.ctaBtn} onPress={() => router.navigate('/(tabs)/(home)/kontakkami' as any)}>
             <Text style={s.ctaBtnText}>Hubungi Kami →</Text>
           </TouchableOpacity>
         </View>

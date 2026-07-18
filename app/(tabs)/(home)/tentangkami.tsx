@@ -69,7 +69,7 @@ export default function TentangKamiScreen() {
           ))}
         </View>
 
-        <TouchableOpacity style={s.ctaCard} onPress={() => router.push('/(tabs)/(daftar)' as any)}>
+        <TouchableOpacity style={s.ctaCard} onPress={() => router.navigate('/(tabs)/(daftar)' as any)}>
           <Text style={s.ctaTitle}>Mulai Belanja!</Text>
           <Text style={s.ctaSub}>Jelajahi ribuan buku menarik di toko kami</Text>
           <View style={s.ctaBtn}><Text style={s.ctaBtnText}>Belanja Sekarang →</Text></View>

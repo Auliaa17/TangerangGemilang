@@ -32,7 +32,7 @@ export default function PromoScreen() {
             <View style={s.cardBody}>
               <Text style={s.cardTitle}>{p.title}</Text>
               <Text style={s.cardDesc}>{p.desc}</Text>
-              <TouchableOpacity style={[s.beliBtn, { backgroundColor: p.color }]} onPress={() => router.push('/(tabs)/(daftar)' as any)}>
+              <TouchableOpacity style={[s.beliBtn, { backgroundColor: p.color }]} onPress={() => router.navigate('/(tabs)/(daftar)' as any)}>
                 <Text style={s.beliBtnText}>Belanja Sekarang →</Text>
               </TouchableOpacity>
             </View>

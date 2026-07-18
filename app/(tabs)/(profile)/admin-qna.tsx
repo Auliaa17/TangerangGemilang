@@ -7,28 +7,14 @@ import {
     Platform,
     RefreshControl,
     ScrollView,
-    StyleSheet,
     Text,
     TextInput,
     TouchableOpacity,
     View,
 } from 'react-native';
-import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { useColors } from '../../../contexts/ThemeContext';
 import { useStyles } from '../../../utils/useStyles';
-import { getQnA, type QnAItem } from '../../../services/qna';
-
-const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
-
-async function answerQuestion(id: string, answer: string) {
-  const res = await fetch(`${API_BASE}/qna/${id}/answer`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ answer }),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Gagal menjawab');
-  return data;
-}
+import { getQnA, answerQuestion, type QnAItem } from '../../../services/qna';
 
 function fmtDate(iso: string) {
   return new Date(iso).toLocaleDateString('id-ID', {
@@ -301,7 +287,7 @@ const s = useStyles((c) => ({
 
   answerBtn: {
     backgroundColor: c.accent, paddingVertical: 10, borderRadius: 12, alignItems: 'center',
-    shadowColor: c.accent, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.3, shadowRadius: 4, elevation: 3, boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
+    elevation: 3, boxShadow: '0 2px 4px rgba(0,0,0,0.3)',
   },
   answerBtnText: { color: c.white, fontWeight: '800', fontSize: 13 },
 
@@ -362,8 +348,7 @@ const s = useStyles((c) => ({
   submitBtn: {
     flex: 1.8, backgroundColor: c.accent, paddingVertical: 13,
     borderRadius: 14, alignItems: 'center',
-    shadowColor: c.accent, shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.4, shadowRadius: 6, elevation: 4,
+    elevation: 4,
     boxShadow: '0 3px 6px rgba(0,0,0,0.4)',
   },
   submitBtnDisabled: { opacity: 0.6 },

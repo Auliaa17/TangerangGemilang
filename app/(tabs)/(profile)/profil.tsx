@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useColors } from '../../../contexts/ThemeContext';
 import { useStyles } from '../../../utils/useStyles';
 import { useProfile } from './_layout';
 
@@ -52,7 +52,7 @@ export default function ProfilScreen() {
           ))}
         </View>
 
-        <TouchableOpacity style={s.editBtn} onPress={() => router.push('/(tabs)/(profile)/editprofil' as any)}>
+        <TouchableOpacity style={s.editBtn} onPress={() => router.navigate('/(tabs)/(profile)/editprofil' as any)}>
           <Text style={s.editBtnText}>✏️  Edit Profil</Text>
         </TouchableOpacity>
       </View>
@@ -108,8 +108,7 @@ const s = useStyles((c) => ({
 
   editBtn: {
     backgroundColor: c.accent, padding: 15, borderRadius: 18, alignItems: 'center',
-    shadowColor: c.accent, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35, shadowRadius: 8, elevation: 5,
+    elevation: 5,
     boxShadow: '0 4px 8px rgba(0,0,0,0.35)',
   },
   editBtnText: { color: c.white, fontWeight: '800', fontSize: 15 },

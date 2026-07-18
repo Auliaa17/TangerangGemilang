@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useColors, type ThemeColors } from '../../../contexts/ThemeContext';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useColors } from '../../../contexts/ThemeContext';
 import { useStyles } from '../../../utils/useStyles';
 
 export default function KebijakanPrivasiScreen() {

@@ -25,6 +25,51 @@
       "password": "$2a$10$DxNMeotzerG3wMMfQD3U7e1m3t9gKGE9w17604.aBZMCCg.BQa6LO",
       "role": "user",
       "created_at": "2026-07-01T16:16:27.355Z"
+    },
+    {
+      "id": "336ac841-ac9d-481f-be3a-1e3d68399448",
+      "name": "test",
+      "email": "test@test.com",
+      "password": "$2a$10$1pg.JdqSAcIhivhFHXSNC.Idl0hmw2HBNxCL3zftjQHN/BlC/B2y2",
+      "phone": null,
+      "role": "user",
+      "created_at": "2026-07-08T06:47:34.678Z"
+    },
+    {
+      "id": "35a83ce1-5952-46f2-8f6d-d3923110e946",
+      "name": "test2",
+      "email": "test2@test.com",
+      "password": "$2a$10$V7Hu43qbgkUZPSGU04fne.JPlqLU5hMuZed/Ot.HgAqHnLn8GrWe.",
+      "phone": null,
+      "role": "user",
+      "created_at": "2026-07-08T06:48:19.023Z"
+    },
+    {
+      "id": "0f6a20d5-daa4-40ba-967c-9cb66ddf2d89",
+      "name": "test-web",
+      "email": "test-web@test.com",
+      "password": "$2a$10$B48YrzdBRDIPD1voEG1Ai.O3Oayc0Jodqi0Fv5SS0mowAbYgNDiSe",
+      "phone": null,
+      "role": "user",
+      "created_at": "2026-07-08T06:49:38.726Z"
+    },
+    {
+      "id": "641b3af4-940a-4b1a-8970-b71e6baba52f",
+      "name": "Test User",
+      "email": "testuser1234@example.com",
+      "password": "$2a$10$FhQ0NpQFfFiqVriKI0smoOGNsn5vCpu7.PLPBYfQz7VCcQyzJ/At.",
+      "phone": "081234567890",
+      "role": "user",
+      "created_at": "2026-07-10T11:10:40.213Z"
+    },
+    {
+      "id": "fa787a73-cd79-431e-9100-3d563e0d1a8c",
+      "name": "Test User2",
+      "email": "testuser1235@example.com",
+      "password": "$2a$10$XmI2m6s9UUCjZ4HZSwVcV.dCqa2zYpNsETq9xuMfrVmAilWPqr.5O",
+      "phone": "081234567891",
+      "role": "user",
+      "created_at": "2026-07-10T11:11:09.661Z"
     }
   ],
   "registrations": [
@@ -96,7 +141,7 @@
       "coach": "Bambang Siswantoro",
       "created_at": "2026-06-27T03:12:27.887Z"
     },
-{
+    {
       "id": "f11613ae-cc5f-4ab3-8077-75e71748ebf8",
       "title": "Putra/Putri C",
       "category": "Putra/Putri C",
@@ -235,6 +280,53 @@
       "answer": "sekitaran 50.000",
       "created_at": "2026-06-28T02:44:31.541Z",
       "answered_at": "2026-06-28T02:45:03.067Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-seed-001",
+      "type": "income",
+      "amount": 5000000,
+      "description": "Modal awal toko",
+      "category": "Modal",
+      "date": "2026-07-01T00:00:00.000Z",
+      "created_at": "2026-07-01T00:00:00.000Z"
+    },
+    {
+      "id": "tx-seed-002",
+      "type": "income",
+      "amount": 150000,
+      "description": "Penjualan buku Pemrograman Web",
+      "category": "Penjualan",
+      "date": "2026-07-03T00:00:00.000Z",
+      "created_at": "2026-07-03T00:00:00.000Z"
+    },
+    {
+      "id": "tx-seed-003",
+      "type": "expense",
+      "amount": 200000,
+      "description": "Beli stok buku baru",
+      "category": "Stok",
+      "date": "2026-07-05T00:00:00.000Z",
+      "created_at": "2026-07-05T00:00:00.000Z"
+    },
+    {
+      "id": "tx-seed-004",
+      "type": "income",
+      "amount": 85000,
+      "description": "Penjualan buku React Native",
+      "category": "Penjualan",
+      "date": "2026-07-06T00:00:00.000Z",
+      "created_at": "2026-07-06T00:00:00.000Z"
+    },
+    {
+      "id": "tx-seed-005",
+      "type": "expense",
+      "amount": 75000,
+      "description": "Biaya kirim pesanan",
+      "category": "Operasional",
+      "date": "2026-07-07T00:00:00.000Z",
+      "created_at": "2026-07-07T00:00:00.000Z"
     }
   ]
 }

@@ -25,7 +25,7 @@ export default function TentangAplikasiScreen() {
         <View style={s.card}>
           <View style={s.cardHeader}><View style={s.accent} /><Text style={s.cardTitle}>Informasi Kontak</Text></View>
           {[
-            { icon: '📍', label: 'Lokasi', val: 'Jl. Buku Indah No. 7\nKadu Agung, Banten', fn: () => Linking.openURL('https://maps.google.com/?q=Tangerang') },
+            { icon: '📍', label: 'Lokasi', val: 'Gramedia Tangerang City\nJl. Jend. Sudirman No.1, Tanah Tinggi\nTangerang, Banten 15113', fn: () => Linking.openURL('https://maps.google.com/?q=Gramedia+Tangerang+City') },
             { icon: '📞', label: 'Telepon', val: '+62 812-3456-7890', fn: () => Linking.openURL('tel:081234567890') },
             { icon: '✉️', label: 'Email', val: 'tokobukuaul@gmail.com', fn: () => Linking.openURL('mailto:tokobukuaul@gmail.com') },
           ].map((c, i, arr) => (

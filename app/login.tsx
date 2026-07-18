@@ -1,36 +1,48 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import {
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import Logo from '../components/Logo';
-import { useColors, type ThemeColors } from '../contexts/ThemeContext';
-import { useStyles } from '../utils/useStyles';
+import { useColors } from '../contexts/ThemeContext';
 import { login } from '../services/auth';
+import { useStyles } from '../utils/useStyles';
 
 export default function LoginScreen() {
   const c = useColors();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
   const handleLogin = async () => {
-    if (!email || !password) { setError('Email dan password wajib diisi'); return; }
-    setLoading(true); setError('');
+    if (!email || !password) {
+      setError('Email dan password wajib diisi');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError('Format email tidak valid');
+      return;
+    }
+
+    setLoading(true);
+    setError('');
     try {
-      await login(email, password);
+      await login(email.trim().toLowerCase(), password);
       router.replace('/(tabs)/(home)' as any);
     } catch (e: any) {
-      setError(e?.message ?? 'Login gagal');
-    } finally { setLoading(false); }
+      setError(e?.message ?? 'Login gagal. Silakan coba lagi.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -53,22 +65,36 @@ export default function LoginScreen() {
           <TextInput
             style={s.input}
             value={email}
-            onChangeText={setEmail}
+            onChangeText={(text) => {
+              setError('');
+              setEmail(text);
+            }}
             placeholder="Masukkan email Anda"
             placeholderTextColor={c.textSecondary}
             keyboardType="email-address"
             autoCapitalize="none"
+            autoComplete="email"
           />
 
           <Text style={s.label}>Password</Text>
-          <TextInput
-            style={s.input}
-            value={password}
-            onChangeText={setPassword}
-            placeholder="Masukkan password"
-            placeholderTextColor={c.textSecondary}
-            secureTextEntry
-          />
+          <View style={s.pwWrapper}>
+            <TextInput
+              style={s.pwInput}
+              value={password}
+              onChangeText={(text) => {
+                setError('');
+                setPassword(text);
+              }}
+              placeholder="Masukkan password"
+              placeholderTextColor={c.textSecondary}
+              secureTextEntry={!showPassword}
+              autoCapitalize="none"
+              autoComplete="password"
+            />
+            <TouchableOpacity style={s.eyeBtn} onPress={() => setShowPassword((prev) => !prev)}>
+              <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color={c.textSecondary} />
+            </TouchableOpacity>
+          </View>
 
           {error !== '' && (
             <View style={s.errorBox}>
@@ -136,12 +162,24 @@ const s = useStyles((c) => ({
   btn: {
     backgroundColor: c.accent, padding: 16, borderRadius: 16,
     alignItems: 'center', marginBottom: 14,
-    shadowColor: c.accent, shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4, shadowRadius: 8, elevation: 5,
+    elevation: 5,
     boxShadow: '0 4px 8px rgba(0,0,0,0.4)',
   },
   btnDisabled: { opacity: 0.6 },
   btnText: { color: c.white, fontWeight: '800', fontSize: 16 },
+
+  pwWrapper: {
+    position: 'relative', marginBottom: 16,
+  },
+  pwInput: {
+    backgroundColor: c.navyLight, borderRadius: 14, padding: 14,
+    paddingRight: 48, fontSize: 14, color: c.textPrimary,
+    borderWidth: 1.5, borderColor: c.textMuted,
+  },
+  eyeBtn: {
+    position: 'absolute', right: 12, top: 0, bottom: 0,
+    justifyContent: 'center', paddingHorizontal: 6,
+  },
 
   dividerRow: { flexDirection: 'row', alignItems: 'center', marginVertical: 14, gap: 10 },
   dividerLine: { flex: 1, height: 1, backgroundColor: c.textMuted },

@@ -3,7 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Announcement;
-use App\Models\Schedule;
+use App\Models\Book;
+use App\Models\Category;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -31,50 +32,64 @@ class DatabaseSeeder extends Seeder
             'role' => 'user',
         ]);
 
-        $schedules = [
-            ['title' => 'Putra/Putri A Senior', 'category' => 'Senior', 'day' => 'Selasa', 'time_start' => '17:00', 'time_end' => '20:00', 'location' => 'GOR PWS', 'coach' => 'Bambang Siswantoro'],
-            ['title' => 'Putri C', 'category' => 'Putri C', 'day' => 'Rabu', 'time_start' => '17:30', 'time_end' => '20:30', 'location' => 'GOR Sudirman', 'coach' => 'Muhammad Rifki'],
-            ['title' => 'Putra/Putri C', 'category' => 'Putra/Putri C', 'day' => 'Kamis', 'time_start' => '16:00', 'time_end' => '18:00', 'location' => 'GOR PWS', 'coach' => 'Arif Rohman Habibie'],
-            ['title' => 'Putri B', 'category' => 'Putri B', 'day' => 'Kamis', 'time_start' => '16:00', 'time_end' => '19:00', 'location' => 'GOR PWS', 'coach' => 'Muhammad Rifki'],
-            ['title' => 'Putri A', 'category' => 'Putri A', 'day' => 'Kamis', 'time_start' => '17:00', 'time_end' => '19:30', 'location' => 'GOR PWS', 'coach' => 'Bambang Siswantoro'],
-            ['title' => 'Putra/Putri C', 'category' => 'Putra/Putri C', 'day' => 'Sabtu', 'time_start' => '11:00', 'time_end' => '14:00', 'location' => 'GOR PWS', 'coach' => 'Arif Rohman Habibie'],
-            ['title' => 'Putra/Putri B', 'category' => 'Putra/Putri B', 'day' => 'Sabtu', 'time_start' => '13:00', 'time_end' => '15:30', 'location' => 'GOR PWS', 'coach' => 'Muhammad Rifki'],
-            ['title' => 'Putra/Putri A', 'category' => 'Putra/Putri A', 'day' => 'Sabtu', 'time_start' => '14:00', 'time_end' => '17:00', 'location' => 'GOR PWS', 'coach' => 'Bambang Siswantoro'],
-            ['title' => 'Putra/Putri C', 'category' => 'Putra/Putri C', 'day' => 'Minggu', 'time_start' => '11:00', 'time_end' => '14:00', 'location' => 'GOR PWS', 'coach' => 'Arif Rohman Habibie'],
-            ['title' => 'Putra/Putri B', 'category' => 'Putra/Putri B', 'day' => 'Minggu', 'time_start' => '13:00', 'time_end' => '15:30', 'location' => 'GOR PWS', 'coach' => 'Muhammad Rifki'],
-            ['title' => 'Putra/Putri A', 'category' => 'Putra/Putri A', 'day' => 'Minggu', 'time_start' => '14:00', 'time_end' => '17:00', 'location' => 'GOR PWS', 'coach' => 'Bambang Siswantoro'],
+        $categories = [
+            ['name' => 'Fiksi', 'slug' => 'fiksi', 'icon' => '📖'],
+            ['name' => 'Non-Fiksi', 'slug' => 'non-fiksi', 'icon' => '📚'],
+            ['name' => 'Anak', 'slug' => 'anak', 'icon' => '🧸'],
+            ['name' => 'Pendidikan', 'slug' => 'pendidikan', 'icon' => '🎓'],
+            ['name' => 'Komik', 'slug' => 'komik', 'icon' => '💬'],
+            ['name' => 'Novel', 'slug' => 'novel', 'icon' => '📕'],
         ];
 
-        foreach ($schedules as $s) {
-            Schedule::create([
-                'id' => Str::uuid()->toString(),
-                'title' => $s['title'],
-                'category' => $s['category'],
-                'day' => $s['day'],
-                'time_start' => $s['time_start'],
-                'time_end' => $s['time_end'],
-                'location' => $s['location'],
-                'coach' => $s['coach'],
+        foreach ($categories as $cat) {
+            Category::create($cat);
+        }
+
+        $books = [
+            ['title' => 'Laskar Pelangi', 'author' => 'Andrea Hirata', 'price' => 85000, 'category' => 'Fiksi', 'rating' => 4.8, 'stock' => 50],
+            ['title' => 'Bumi Manusia', 'author' => 'Pramoedya Ananta Toer', 'price' => 95000, 'category' => 'Fiksi', 'rating' => 4.7, 'stock' => 35],
+            ['title' => 'Atomic Habits', 'author' => 'James Clear', 'price' => 120000, 'category' => 'Non-Fiksi', 'rating' => 4.9, 'stock' => 40],
+            ['title' => 'Pulang', 'author' => 'Tere Liye', 'price' => 78000, 'category' => 'Novel', 'rating' => 4.6, 'stock' => 45],
+            ['title' => 'Kisah Tanah Jawa', 'author' => 'Bonaventura Genta', 'price' => 92000, 'category' => 'Komik', 'rating' => 4.5, 'stock' => 30],
+            ['title' => 'IPA Kelas 6 SD', 'author' => 'Kemendikbud', 'price' => 45000, 'category' => 'Pendidikan', 'rating' => 4.3, 'stock' => 60],
+            ['title' => 'Dongeng Anak Nusantara', 'author' => 'Tim GMS', 'price' => 65000, 'category' => 'Anak', 'rating' => 4.8, 'stock' => 55],
+            ['title' => 'Ronggeng Dukuh Paruk', 'author' => 'Ahmad Tohari', 'price' => 88000, 'category' => 'Fiksi', 'rating' => 4.6, 'stock' => 25],
+            ['title' => 'Sapiens', 'author' => 'Yuval Noah Harari', 'price' => 135000, 'category' => 'Non-Fiksi', 'rating' => 4.7, 'stock' => 20],
+            ['title' => 'Si Kancil & Buaya', 'author' => 'Buku Cerita', 'price' => 35000, 'category' => 'Anak', 'rating' => 4.4, 'stock' => 70],
+            ['title' => 'One Piece Vol.1', 'author' => 'Eiichiro Oda', 'price' => 42000, 'category' => 'Komik', 'rating' => 4.9, 'stock' => 40],
+            ['title' => 'Matematika SMA', 'author' => 'Kemendikbud', 'price' => 55000, 'category' => 'Pendidikan', 'rating' => 4.2, 'stock' => 50],
+        ];
+
+        foreach ($books as $b) {
+            $cat = Category::where('slug', strtolower($b['category']))->first();
+            Book::create([
+                'title' => $b['title'],
+                'author' => $b['author'],
+                'description' => "Buku {$b['title']} karya {$b['author']}. Buku berkualitas dengan harga terbaik.",
+                'price' => $b['price'],
+                'category_id' => $cat->id,
+                'stock' => $b['stock'],
+                'rating' => $b['rating'],
             ]);
         }
 
         Announcement::create([
             'id' => Str::uuid()->toString(),
-            'title' => 'Pendaftaran Atlet Baru Dibuka!',
-            'content' => 'Toko Buku Aul menghadirkan promo spesial untuk setiap pembelian buku. Dapatkan diskon menarik!',
+            'title' => 'Promo Spesial!',
+            'content' => 'Toko Buku Aul menghadirkan promo spesial untuk setiap pembelian buku. Dapatkan diskon menarik untuk setiap pembelian!',
             'priority' => 'penting',
         ]);
 
         Announcement::create([
             'id' => Str::uuid()->toString(),
-            'title' => 'Jadwal Seleksi Bulan Juli 2026',
+            'title' => 'Koleksi Buku Baru!',
             'content' => 'Koleksi buku terbaru sudah tersedia. Temukan berbagai judul buku menarik dari penulis terkenal.',
             'priority' => 'penting',
         ]);
 
         Announcement::create([
             'id' => Str::uuid()->toString(),
-            'title' => 'Selamat kepada Tim U-16!',
+            'title' => 'Selamat Membaca!',
             'content' => 'Temukan pengalaman membaca yang menyenangkan bersama Toko Buku Aul. Buku berkualitas dengan harga terbaik.',
             'priority' => 'normal',
         ]);

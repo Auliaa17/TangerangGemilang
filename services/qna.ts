@@ -1,4 +1,4 @@
-const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
+import apiFetch from './api';
 
 export type QnAItem = {
   id: string;
@@ -10,25 +10,23 @@ export type QnAItem = {
 };
 
 export async function getQnA(): Promise<{ qna: QnAItem[] }> {
-  const res = await fetch(`${API_BASE}/qna`);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Gagal memuat QnA');
-  return data;
+  return apiFetch('/qna');
 }
 
 export async function submitQuestion(name: string, question: string): Promise<{ qna: QnAItem }> {
-  const res = await fetch(`${API_BASE}/qna`, {
+  return apiFetch('/qna', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, question }),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Gagal mengirim pertanyaan');
-  return data;
+}
+
+export async function answerQuestion(id: string, answer: string): Promise<{ qna: QnAItem }> {
+  return apiFetch(`/qna/${id}/answer`, {
+    method: 'PATCH',
+    body: JSON.stringify({ answer }),
+  });
 }
 
 export async function deleteQuestion(id: string): Promise<void> {
-  const res = await fetch(`${API_BASE}/qna/${id}`, { method: 'DELETE' });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Gagal menghapus');
+  return apiFetch(`/qna/${id}`, { method: 'DELETE' });
 }

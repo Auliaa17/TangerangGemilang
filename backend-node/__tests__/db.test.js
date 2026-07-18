@@ -38,14 +38,14 @@ describe('Database Module', () => {
   });
 
   test('should find user by email', () => {
-    const user = db.findUserByEmail('admin@voligemilang.id');
+    const user = db.findUserByEmail('admin@tokobukuaul.id');
     expect(user).not.toBeNull();
-    expect(user.email).toBe('admin@voligemilang.id');
+    expect(user.email).toBe('admin@tokobukuaul.id');
     expect(user.role).toBe('admin');
   });
 
   test('should find user by id', () => {
-    const user = db.findUserByEmail('admin@voligemilang.id');
+    const user = db.findUserByEmail('admin@tokobukuaul.id');
     const found = db.findUserById(user.id);
     expect(found).not.toBeNull();
     expect(found.id).toBe(user.id);
@@ -68,7 +68,7 @@ describe('Database Module', () => {
   });
 
   test('should update user', () => {
-    const user = db.findUserByEmail('admin@voligemilang.id');
+    const user = db.findUserByEmail('admin@tokobukuaul.id');
     const updated = db.updateUser(user.id, { name: 'Admin Updated' });
     expect(updated.name).toBe('Admin Updated');
   });

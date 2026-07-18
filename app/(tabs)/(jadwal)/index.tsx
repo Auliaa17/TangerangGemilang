@@ -95,7 +95,7 @@ export default function OrdersScreen() {
             const st = STATUS_MAP[order.status];
             return (
               <TouchableOpacity key={order.id} style={s.card} activeOpacity={0.85}
-                onPress={() => router.push({ pathname: '/(tabs)/(jadwal)/detail', params: { id: order.id } })}>
+                onPress={() => router.navigate({ pathname: '/(tabs)/(jadwal)/detail', params: { id: order.id } })}>
                 <View style={s.cardHeader}>
                   <View style={s.cardLeft}>
                     <Text style={s.cardEmoji}>{order.emoji}</Text>

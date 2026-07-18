@@ -1,6 +1,6 @@
-Write-Host "=== Push Tangerang Gemilang ke GitHub ===" -ForegroundColor Cyan
+Write-Host "=== Deploy Toko Buku Aul ===" -ForegroundColor Cyan
 
-$repoUrl = Read-Host "Masukkan URL GitLab repo (contoh: https://gitlab.com/sandraauliaa17/TangerangGemilang.git)"
+$repoUrl = Read-Host "Masukkan URL Git remote (contoh: https://github.com/username/repo.git)"
 
 if (-not $repoUrl) {
     Write-Host "URL tidak boleh kosong!" -ForegroundColor Red
@@ -15,18 +15,17 @@ git remote add origin $repoUrl
 Write-Host "Remote origin diubah ke: $repoUrl" -ForegroundColor Green
 
 # Push
-Write-Host "Push ke GitHub... (masukkan credentials jika diminta)" -ForegroundColor Yellow
+Write-Host "Push ke remote... (masukkan credentials jika diminta)" -ForegroundColor Yellow
 git push -u origin main
 
 if ($?) {
     Write-Host "=== Berhasil! ===" -ForegroundColor Green
     Write-Host "Repo: $repoUrl" -ForegroundColor Cyan
 } else {
-    Write-Host "Gagal push. Pastikan repo sudah dibuat di GitHub." -ForegroundColor Red
+    Write-Host "Gagal push. Pastikan repo sudah dibuat di remote." -ForegroundColor Red
     Write-Host ""
     Write-Host "Cara buat repo:" -ForegroundColor Yellow
     Write-Host "1. Buka https://github.com/new" -ForegroundColor White
-    Write-Host "2. Nama repo: TangerangGemilang (sudah dibuat di GitLab)" -ForegroundColor White
-    Write-Host "3. Jangan centang apapun, langsung Create" -ForegroundColor White
-    Write-Host "4. Jalankan script ini lagi" -ForegroundColor White
+    Write-Host "2. Buat repo baru (jangan centang apapun)" -ForegroundColor White
+    Write-Host "3. Jalankan script ini lagi dengan URL repo yang baru" -ForegroundColor White
 }

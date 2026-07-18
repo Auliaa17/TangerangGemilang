@@ -37,6 +37,10 @@ yarn-error.*
 # Database — berisi data pengguna, JANGAN commit
 backend/data/
 backend/*.db
+backend-node/data/
+backend-node/*.db
+backend-node/backend.log
+backend-node/data/backups/
 
 # Build artifacts
 *.tsbuildinfo

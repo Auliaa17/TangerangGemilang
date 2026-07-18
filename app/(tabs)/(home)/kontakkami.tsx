@@ -4,7 +4,7 @@ import { useColors } from '../../../contexts/ThemeContext';
 import { useStyles } from '../../../utils/useStyles';
 
 const CONTACTS = [
-  { icon: '📍', label: 'Alamat', value: 'Jl. Buku Indah No. 7\nKadu Agung, Banten', action: () => Linking.openURL('https://maps.google.com/?q=Tangerang') },
+  { icon: '📍', label: 'Alamat', value: 'Gramedia Tangerang City\nJl. Jend. Sudirman No.1, Tanah Tinggi\nTangerang, Banten 15113', action: () => Linking.openURL('https://maps.google.com/?q=Gramedia+Tangerang+City') },
   { icon: '📞', label: 'Telepon', value: '+62 812-3456-7890', action: () => Linking.openURL('tel:081234567890') },
   { icon: '✉️', label: 'Email', value: 'tokobukuaul@gmail.com', action: () => Linking.openURL('mailto:tokobukuaul@gmail.com') },
   { icon: '💬', label: 'WhatsApp', value: '+62 851-7811-8443', action: () => Linking.openURL('https://wa.me/6285178118443') },
@@ -46,8 +46,8 @@ export default function KontakKamiScreen() {
 
         <View style={s.mapCard}>
           <Text style={s.mapTitle}>📍 Lokasi Kami</Text>
-          <Text style={s.mapDesc}>Toko kami terletak di pusat kota Tangerang, mudah diakses dengan transportasi umum maupun kendaraan pribadi.</Text>
-          <TouchableOpacity style={s.mapBtn} onPress={() => Linking.openURL('https://maps.google.com/?q=Tangerang')}>
+          <Text style={s.mapDesc}>Toko kami terletak di Gramedia Tangerang City, mudah diakses dengan transportasi umum maupun kendaraan pribadi.</Text>
+          <TouchableOpacity style={s.mapBtn} onPress={() => Linking.openURL('https://maps.google.com/?q=Gramedia+Tangerang+City')}>
             <Text style={s.mapBtnText}>Buka di Google Maps →</Text>
           </TouchableOpacity>
         </View>

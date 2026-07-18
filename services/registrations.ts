@@ -1,9 +1,4 @@
-/**
- * Registrations service — tidak butuh login/token
- * POST /registrations — publik
- * GET  /registrations/mine?phone=xxx — cari by nomor HP
- */
-const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000';
+import apiFetch from './api';
 
 export type Registration = {
   id: string;
@@ -18,40 +13,62 @@ export type Registration = {
   category: string;
   position: string;
   experience: string;
-  school?: string | null;
-  notes?: string | null;
+  school: string | null;
+  notes: string | null;
   status: 'pending' | 'diterima' | 'ditolak';
   created_at: string;
   updated_at: string;
 };
 
-export type SubmitPayload = Omit<Registration,
-  'id' | 'user_id' | 'status' | 'created_at' | 'updated_at'>;
-
-async function post(path: string, body: object) {
-  const res = await fetch(`${API_BASE}${path}`, {
+export async function createRegistration(payload: {
+  full_name: string;
+  birth_date: string;
+  gender: string;
+  address: string;
+  phone: string;
+  parent_name: string;
+  parent_phone: string;
+  category: string;
+  position: string;
+  experience?: string;
+  school?: string;
+  notes?: string;
+}): Promise<{ registration: Registration }> {
+  return apiFetch('/registrations', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    body: JSON.stringify(payload),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Request gagal');
-  return data;
 }
 
-async function get(path: string) {
-  const res = await fetch(`${API_BASE}${path}`);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.message ?? 'Request gagal');
-  return data;
+export async function getMyRegistrations(): Promise<{ registrations: Registration[] }> {
+  return apiFetch('/registrations/mine');
 }
 
-export async function submitRegistration(
-  payload: SubmitPayload,
+export async function getAllRegistrations(filter?: {
+  status?: string;
+  category?: string;
+}): Promise<{ registrations: Registration[] }> {
+  const params = new URLSearchParams();
+  if (filter?.status) params.set('status', filter.status);
+  if (filter?.category) params.set('category', filter.category);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  return apiFetch(`/registrations${qs}`);
+}
+
+export async function getRegistrationById(id: string): Promise<{ registration: Registration }> {
+  return apiFetch(`/registrations/${id}`);
+}
+
+export async function updateRegistrationStatus(
+  id: string,
+  status: 'pending' | 'diterima' | 'ditolak'
 ): Promise<{ registration: Registration }> {
-  return post('/registrations', payload);
+  return apiFetch(`/registrations/${id}/status`, {
+    method: 'PATCH',
+    body: JSON.stringify({ status }),
+  });
 }
 
-export async function getMyRegistrations(phone: string): Promise<{ registrations: Registration[] }> {
-  return get(`/registrations/mine?phone=${encodeURIComponent(phone)}`);
+export async function deleteRegistration(id: string): Promise<void> {
+  return apiFetch(`/registrations/${id}`, { method: 'DELETE' });
 }
