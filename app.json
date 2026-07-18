@@ -2,6 +2,7 @@
   "expo": {
     "name": "Toko Buku Aul",
     "slug": "toko-buku-aul",
+    "owner": "aullya",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -46,6 +47,13 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "EXPO_PUBLIC_API_URL": "https://service-eldercare-porthole.ngrok-free.dev",
+      "router": {},
+      "eas": {
+        "projectId": "b2da47b8-aa38-478e-916f-fe3508e26562"
+      }
     }
   }
 }
